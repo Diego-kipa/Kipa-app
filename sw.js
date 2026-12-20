@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kipa-v2';
+const CACHE_NAME = 'kipa-v3';
 const ASSETS = [
   './',
   './index.html',
