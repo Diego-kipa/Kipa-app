@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="google-site-verification" content="UXK0Jjh_TJfOnfonIPkFnNN_k7hMkzMzYf7jM8As82w" />
   <title>Kipa – Todo lo esencial, en tu dispositivo</title>
-  <meta name="description" content="Kipa: Tu kit ciudadano gratuito, privado y offline con escudo anti-estafas, emergencias, ficha de salud, trámites y utilidades." />
+  <meta name="description" content="Kipa: Tu kit ciudadano gratuito, privado y offline con IA orientadora, escudo anti-estafas, emergencias, salud, trámites y utilidades." />
   <meta name="theme-color" content="#0F766E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,12 +15,13 @@
   <link rel="apple-touch-icon" href="icon.svg" />
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --primary: #0f766e;
+      --primary-2: #0ea5e9;
       --primary-hover: #0d9488;
       --primary-soft: #ccfbf1;
       --accent: #f59e0b;
@@ -29,121 +30,181 @@
       --warn-bg: #fffbeb;
       --ok: #16a34a;
       --ok-bg: #f0fdf4;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 10px 26px rgba(15, 118, 110, 0.14);
     }
     html.dark {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f1f5f9;
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #334155;
+      --border: #1e293b;
       --primary-soft: #134e4a;
       --danger-bg: #450a0a;
       --warn-bg: #451a03;
       --ok-bg: #052e16;
-      --shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 10px 28px rgba(20, 184, 166, 0.22);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; line-height: 1.5; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 96px; line-height: 1.5; }
+
     header {
       position: sticky; top: 0; z-index: 40;
-      background: var(--card); border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
       padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
+    html.dark header { background: rgba(17, 24, 39, 0.88); }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand img { width: 34px; height: 34px; border-radius: 9px; }
-    .brand h1 { font-size: 1.15rem; font-weight: 800; line-height: 1.1; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 2px 8px rgba(15,118,110,0.25); }
+    .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
     .brand span { font-size: 0.72rem; color: var(--muted); display: block; }
     .hdr-actions { display: flex; gap: 8px; }
+
     .btn {
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      padding: 7px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
-      cursor: pointer; transition: 0.15s;
+      padding: 8px 13px; border-radius: 11px; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: 0.16s ease;
     }
-    .btn:hover { opacity: 0.9; }
-    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
-    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
-    main { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; border: none; }
+    .btn-danger { background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff; border: none; }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; }
+
+    main { max-width: 980px; margin: 0 auto; padding: 18px 16px; }
+
     .hero {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+      color: #ffffff; border-radius: 20px; padding: 24px 22px; margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(15, 118, 110, 0.24);
+      position: relative; overflow: hidden;
     }
-    .hero h2 { font-size: 1.35rem; margin-bottom: 4px; }
-    .hero p { color: var(--muted); font-size: 0.92rem; }
+    .hero::after {
+      content: ""; position: absolute; right: -40px; top: -40px; width: 170px; height: 170px;
+      background: rgba(255, 255, 255, 0.1); border-radius: 50%;
+    }
+    .hero h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; position: relative; z-index: 1; }
+    .hero p { opacity: 0.92; font-size: 0.93rem; max-width: 600px; position: relative; z-index: 1; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; position: relative; z-index: 1; }
+    .pill { background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; backdrop-filter: blur(4px); }
+
     .tabs {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px;
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
       scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      white-space: nowrap; padding: 8px 14px; border-radius: 999px;
+      white-space: nowrap; padding: 8px 15px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 0.15s;
     }
-    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .cat-title { font-size: 0.9rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 16px 0 8px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(15,118,110,0.25); }
+
+    .cat-title {
+      font-size: 0.82rem; font-weight: 800; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.06em; margin: 18px 0 10px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.12s, border-color 0.12s;
-    }
-    .card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .card .icon { font-size: 1.55rem; margin-bottom: 8px; display: inline-block; }
-    .card h3 { font-size: 1rem; margin-bottom: 4px; }
-    .card p { font-size: 0.84rem; color: var(--muted); }
-    .panel {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; box-shadow: var(--shadow); margin-top: 8px;
+      padding: 18px; box-shadow: var(--shadow); cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
-    .panel-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
-    .panel-hdr h2 { font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--primary); }
+    .icon-box {
+      width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 12px;
+    }
+    .bg-seguridad { background: rgba(239, 68, 68, 0.12); }
+    .bg-salud { background: rgba(236, 72, 153, 0.12); }
+    .bg-tramites { background: rgba(14, 165, 233, 0.12); }
+    .bg-utilidades { background: rgba(245, 158, 11, 0.14); }
+    .card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
+    .card p { font-size: 0.84rem; color: var(--muted); }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; box-shadow: var(--shadow); margin-top: 6px;
+    }
+    .panel-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 10px; }
+    .panel-hdr h2 { font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     label { display: block; font-size: 0.83rem; font-weight: 600; margin: 10px 0 4px; }
     input, textarea, select {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      font-size: 0.92rem;
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.92rem;
     }
+    input:focus, textarea:focus { outline: 2px solid rgba(15, 118, 110, 0.35); border-color: var(--primary); }
     textarea { min-height: 95px; resize: vertical; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
-    .alert { padding: 12px 14px; border-radius: 12px; margin-top: 12px; font-size: 0.9rem; border: 1px solid var(--border); }
+
+    .alert { padding: 12px 14px; border-radius: 12px; margin-top: 12px; font-size: 0.9rem; border: 1px solid var(--border); background: var(--bg); }
     .alert-danger { background: var(--danger-bg); border-color: var(--danger); }
     .alert-warn { background: var(--warn-bg); border-color: var(--accent); }
     .alert-ok { background: var(--ok-bg); border-color: var(--ok); }
+
     .list-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
       margin-top: 8px; background: var(--bg);
     }
     .phone-btn {
       display: flex; align-items: center; justify-content: space-between; text-decoration: none;
-      color: var(--text); padding: 12px 14px; border: 1px solid var(--border);
-      border-radius: 12px; background: var(--bg); margin-top: 8px; font-weight: 600;
+      color: var(--text); padding: 13px 15px; border: 1px solid var(--border);
+      border-radius: 13px; background: var(--bg); margin-top: 8px; font-weight: 600; transition: 0.15s;
     }
-    .phone-btn span.num { background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.9rem; }
-    .check-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
-    .check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
+    .phone-btn:hover { border-color: var(--primary); transform: translateX(3px); }
+    .phone-btn span.num { background: var(--primary); color: #fff; padding: 4px 11px; border-radius: 9px; font-size: 0.9rem; }
+    .check-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+    .check-row input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--primary); }
+
     .sos-overlay {
-      position: fixed; inset: 0; z-index: 100; background: #fff; color: #000;
+      position: fixed; inset: 0; z-index: 120; background: #fff; color: #000;
       display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
     }
     .sos-overlay.active { display: flex; }
     .sos-blink { animation: blink 0.55s infinite; }
     @keyframes blink { 0%, 49% { background: #dc2626; color: #fff; } 50%, 100% { background: #ffffff; color: #dc2626; } }
+
     .modal-bg {
-      position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.55);
+      position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.55); backdrop-filter: blur(3px);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-bg.active { display: flex; }
     .modal {
-      background: var(--card); color: var(--text); border-radius: 16px; max-width: 420px; width: 100%;
-      padding: 20px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); border-radius: 18px; max-width: 460px; width: 100%;
+      padding: 20px; border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(0,0,0,0.3);
     }
+
+    /* Botón flotante Kipa IA */
+    .ai-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      background: linear-gradient(135deg, #0f766e, #0284c7); color: #fff;
+      border: none; border-radius: 999px; padding: 12px 18px; font-weight: 700; font-size: 0.9rem;
+      box-shadow: 0 10px 26px rgba(15, 118, 110, 0.38); cursor: pointer;
+      display: flex; align-items: center; gap: 8px; transition: transform 0.16s;
+    }
+    .ai-fab:hover { transform: scale(1.04); }
+
+    /* Chat IA */
+    .chat-box {
+      height: 330px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; margin: 10px 0;
+    }
+    .msg { max-width: 86%; padding: 10px 13px; border-radius: 14px; font-size: 0.88rem; line-height: 1.45; }
+    .msg-ai { align-self: flex-start; background: var(--card); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .msg-user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+    .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .chip {
+      font-size: 0.75rem; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+
     .muted { color: var(--muted); font-size: 0.82rem; }
     .mt { margin-top: 12px; }
-    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); margin-bottom: 6px; }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -156,25 +217,41 @@
       </div>
     </div>
     <div class="hdr-actions">
-      <button class="btn btn-primary btn-sm" id="installBtn" onclick="openInstallModal()">Instalar App</button>
+      <button class="btn btn-primary btn-sm" id="installBtn" onclick="openInstallModal()">Instalar</button>
       <button class="btn btn-sm" onclick="toggleTheme()" id="themeBtn">Tema</button>
     </div>
   </header>
 
   <main id="app"></main>
 
+  <!-- Botón flotante IA -->
+  <button class="ai-fab" onclick="openAIModal()">✨ Kipa IA</button>
+
+  <!-- Overlay Linterna / SOS -->
   <div class="sos-overlay" id="sosOverlay">
     <h1 id="sosText" style="font-size:2.4rem;">MODO LINTERNA</h1>
     <button class="btn btn-danger" onclick="closeSOS()">Apagar y volver</button>
   </div>
 
+  <!-- Modal Alarma de Medicamento -->
+  <div class="modal-bg" id="alarmModal">
+    <div class="modal" style="text-align:center;">
+      <div style="font-size:2.8rem; margin-bottom:6px;">⏰💊</div>
+      <h3 id="alarmTitle" style="margin-bottom:6px;">¡Hora de tu medicamento!</h3>
+      <p id="alarmDesc" class="muted" style="margin-bottom:14px;"></p>
+      <button class="btn btn-primary" style="width:100%;" onclick="confirmAlarmTaken()">Marcar como tomado y silenciar</button>
+      <button class="btn mt" style="width:100%;" onclick="stopAlarmSound();document.getElementById('alarmModal').classList.remove('active')">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Modal Instalar -->
   <div class="modal-bg" id="installModal" onclick="if(event.target===this)this.classList.remove('active')">
     <div class="modal">
-      <h3 style="margin-bottom:8px;">Instalar Kipa en tu celular</h3>
-      <p class="muted" style="margin-bottom:12px;">Funciona 100% offline, sin anuncios y guardando tus datos solo en tu equipo.</p>
+      <h3 style="margin-bottom:6px;">Instalar Kipa en tu celular</h3>
+      <p class="muted" style="margin-bottom:12px;">Gratis, sin anuncios y funciona offline guardando todo solo en tu equipo.</p>
       <div class="alert">
         <strong>En iPhone / iPad (Safari):</strong><br/>
-        1. Toca el botón <strong>Compartir</strong> (cuadro con flecha arriba).<br/>
+        1. Toca <strong>Compartir</strong> (cuadro con flecha arriba).<br/>
         2. Elige <strong>"Agregar a inicio"</strong>.
       </div>
       <div class="alert">
@@ -186,13 +263,35 @@
     </div>
   </div>
 
+  <!-- Modal Kipa IA -->
+  <div class="modal-bg" id="aiModal" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h3 style="font-size:1.1rem;">✨ Kipa IA (Orientador Local)</h3>
+          <span class="muted">Privado y offline • Te orienta al instante</span>
+        </div>
+        <button class="btn btn-sm" onclick="document.getElementById('aiModal').classList.remove('active')">✕</button>
+      </div>
+      <div class="chat-box" id="chatBox"></div>
+      <div class="quick-chips">
+        <button class="chip" onclick="askAI('¿Cómo sé si un mensaje es estafa?')">¿Es estafa?</button>
+        <button class="chip" onclick="askAI('¿Cuáles son los teléfonos de emergencia?')">Emergencias</button>
+        <button class="chip" onclick="askAI('¿Cómo ordeno mi presupuesto?')">Presupuesto</button>
+        <button class="chip" onclick="askAI('Necesito ayuda con mis remedios')">Remedios</button>
+      </div>
+      <form onsubmit="event.preventDefault(); sendUserAI();" style="display:flex; gap:8px;">
+        <input id="aiInput" placeholder="Pregúntame lo que necesites..." autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Enviar</button>
+      </form>
+    </div>
+  </div>
+
   <script>
-    // Registro Service Worker para uso Offline
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
-    // Prompt nativo de instalación Android/Desktop
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -207,7 +306,6 @@
       }
     }
 
-    // Tema claro/oscuro
     function applyTheme(t) {
       document.documentElement.className = t;
       localStorage.setItem('kipa_theme', t);
@@ -217,13 +315,99 @@
       applyTheme(document.documentElement.className === 'dark' ? 'light' : 'dark');
     }
 
-    // Helpers de almacenamiento local
     const getDB = (k, def) => {
       try { return JSON.parse(localStorage.getItem('kipa_' + k)) ?? def; } catch { return def; }
     };
     const setDB = (k, v) => localStorage.setItem('kipa_' + k, JSON.stringify(v));
 
-    // Catálogo de categorías y módulos
+    // ====== SONIDO Y NOTIFICACIONES DE ALARMAS ======
+    let alarmInterval = null;
+    let activeAlarmIdx = null;
+    let lastCheckedMin = '';
+
+    function playBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (e) {}
+    }
+
+    function testAlarmSound() {
+      playBeep();
+      setTimeout(playBeep, 520);
+    }
+
+    function stopAlarmSound() {
+      if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+    }
+
+    function reqNotifPermission() {
+      if (!('Notification' in window)) {
+        alert('Tu navegador no soporta notificaciones, pero igual sonará la alarma dentro de Kipa.');
+        return;
+      }
+      Notification.requestPermission().then(res => {
+        if (res === 'granted') {
+          new Notification('Kipa Recordatorios', { body: '¡Listo! Te avisaremos a la hora de tus remedios.', icon: 'icon.svg' });
+        }
+        if (currentTool === 'meds') renderToolBody('meds');
+      });
+    }
+
+    function triggerMedAlarm(med, idx) {
+      activeAlarmIdx = idx;
+      document.getElementById('alarmTitle').textContent = '¡Hora de: ' + med.nom + '!';
+      document.getElementById('alarmDesc').textContent = 'Programado a las ' + med.hor + '.';
+      document.getElementById('alarmModal').classList.add('active');
+      stopAlarmSound();
+      playBeep();
+      alarmInterval = setInterval(playBeep, 1800);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('Recordatorio Kipa', { body: 'Es hora de tomar: ' + med.nom + ' (' + med.hor + ')', icon: 'icon.svg' });
+        } catch (e) {}
+      }
+    }
+
+    function confirmAlarmTaken() {
+      stopAlarmSound();
+      document.getElementById('alarmModal').classList.remove('active');
+      if (activeAlarmIdx !== null) {
+        markMed(activeAlarmIdx);
+        activeAlarmIdx = null;
+      }
+    }
+
+    // Revisar cada 20 segundos si coincide con algún medicamento pendiente
+    setInterval(() => {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const curTime = `${hh}:${mm}`;
+      const today = now.toISOString().slice(0, 10);
+      const stamp = `${today}_${curTime}`;
+      if (stamp === lastCheckedMin) return;
+      lastCheckedMin = stamp;
+
+      const list = getDB('meds_list', []);
+      list.forEach((m, i) => {
+        if (m.hor === curTime && m.taken !== today) {
+          triggerMedAlarm(m, i);
+        }
+      });
+    }, 20000);
+
+    // ====== CATÁLOGO ======
     const CATEGORIES = [
       { id: 'all', name: 'Todas' },
       { id: 'seguridad', name: 'Seguridad y Emergencias' },
@@ -235,35 +419,27 @@
     const TOOLS = [
       { id: 'estafas', cat: 'seguridad', icon: '🛡️', title: 'Escudo Anti-Estafas', desc: 'Analiza mensajes de WhatsApp, SMS o correo y detecta señales de peligro.' },
       { id: 'emergencia', cat: 'seguridad', icon: '🎒', title: 'Kit de Emergencia Offline', desc: 'Checklist de mochila, pantalla linterna y modo SOS parpadeante.' },
-      { id: 'telefonos', cat: 'seguridad', icon: '📞', title: 'Teléfonos Clave (1 toque)', desc: 'Llamada directa a urgencias: SAMU, Bomberos, Carabineros y líneas de apoyo.' },
-      { id: 'planfam', cat: 'seguridad', icon: '🏠', title: 'Plan Familiar', desc: 'Punto de encuentro y contacto fuera de la ciudad en caso de sismo o corte.' },
+      { id: 'telefonos', cat: 'seguridad', icon: '📞', title: 'Teléfonos Clave (1 toque)', desc: 'Llamada directa a SAMU, Bomberos, Carabineros y líneas de apoyo.' },
+      { id: 'planfam', cat: 'seguridad', icon: '🏠', title: 'Plan Familiar', desc: 'Punto de encuentro y contacto fuera de la ciudad para emergencias.' },
 
-      { id: 'salud', cat: 'salud', icon: '❤️', title: 'Ficha de Salud', desc: 'Alergias, medicamentos, grupo sanguíneo y contacto de emergencia local.' },
-      { id: 'meds', cat: 'salud', icon: '💊', title: 'Recordatorio de Medicamentos', desc: 'Registra tus remedios y horarios y marca los que ya tomaste hoy.' },
-      { id: 'signos', cat: 'salud', icon: '🩺', title: 'Registro de Presión y Síntomas', desc: 'Historial guardado en tu equipo para llevar a tu próxima consulta médica.' },
+      { id: 'salud', cat: 'salud', icon: '❤️', title: 'Ficha de Salud', desc: 'Alergias, medicamentos, grupo sanguíneo y contacto de emergencia.' },
+      { id: 'meds', cat: 'salud', icon: '💊', title: 'Recordatorio de Remedios', desc: 'Horarios con alarma sonora y notificación para no olvidar tus dosis.' },
+      { id: 'signos', cat: 'salud', icon: '🩺', title: 'Presión y Síntomas', desc: 'Historial guardado en tu equipo para mostrar en tu consulta médica.' },
 
-      { id: 'burocracia', cat: 'tramites', icon: '📄', title: 'Traductor de Burocracia', desc: 'Pega una carta o contrato y detecta fechas límite, montos y pasos clave.' },
+      { id: 'burocracia', cat: 'tramites', icon: '📄', title: 'Traductor de Burocracia', desc: 'Pega una carta o contrato y detecta fechas límite, montos y plazos.' },
       { id: 'comunitario', cat: 'tramites', icon: '🤝', title: 'Organizador Comunitario', desc: 'Actas de reunión rápidas y control simple de ingresos y gastos.' },
       { id: 'checktramites', cat: 'tramites', icon: '✅', title: 'Checklist de Trámites', desc: 'Requisitos listos para cédula, licencia de conducir y beneficios.' },
       { id: 'directorio', cat: 'tramites', icon: '📒', title: 'Agenda de Contactos Útiles', desc: 'Guarda teléfonos de vecinos, CESFAM, municipio o servicios.' },
 
-      { id: 'notas', cat: 'utilidades', icon: '📝', title: 'Notas Rápidas Privadas', desc: 'Bloc de notas offline con guardado automático solo en tu dispositivo.' },
-      { id: 'presupuesto', cat: 'utilidades', icon: '💰', title: 'Calculadora de Presupuesto', desc: 'Calcula tu saldo mensual disponible con tus ingresos y gastos.' }
+      { id: 'notas', cat: 'utilidades', icon: '📝', title: 'Notas Rápidas Privadas', desc: 'Bloc de notas offline con guardado automático en tu dispositivo.' },
+      { id: 'presupuesto', cat: 'utilidades', icon: '💰', title: 'Calculadora de Presupuesto', desc: 'Ordena tus ingresos, gastos fijos (incluida comida) y variables.' }
     ];
 
     let currentCat = 'all';
     let currentTool = null;
 
-    function goHome() {
-      currentTool = null;
-      render();
-    }
-
-    function setCat(c) {
-      currentCat = c;
-      render();
-    }
-
+    function goHome() { currentTool = null; render(); }
+    function setCat(c) { currentCat = c; render(); }
     function openTool(id) {
       currentTool = id;
       render();
@@ -292,7 +468,12 @@
         app.innerHTML = `
           <div class="hero">
             <h2>Tu kit ciudadano gratuito y privado</h2>
-            <p>100% local en tu dispositivo. Sin cuentas, sin anuncios y funciona sin internet.</p>
+            <p>Todo lo esencial en un solo lugar: seguridad, salud, trámites, utilidades y tu asistente Kipa IA.</p>
+            <div class="hero-pills">
+              <span class="pill">🔒 100% local y privado</span>
+              <span class="pill">📴 Funciona sin internet</span>
+              <span class="pill">✨ Incluye Kipa IA</span>
+            </div>
           </div>
           <div class="tabs">${tabsHtml}</div>
           ${contentHtml}
@@ -301,11 +482,10 @@
       }
 
       const tool = TOOLS.find(t => t.id === currentTool);
-      const backBtn = `<button class="btn btn-sm" onclick="goHome()">← Volver</button>`;
       app.innerHTML = `<div class="panel">
         <div class="panel-hdr">
           <h2><span>${tool.icon}</span> ${tool.title}</h2>
-          ${backBtn}
+          <button class="btn btn-sm" onclick="goHome()">← Volver</button>
         </div>
         <div id="toolBody"></div>
       </div>`;
@@ -314,7 +494,7 @@
 
     function cardHtml(t) {
       return `<div class="card" onclick="openTool('${t.id}')">
-        <span class="icon">${t.icon}</span>
+        <div class="icon-box bg-${t.cat}">${t.icon}</div>
         <h3>${t.title}</h3>
         <p>${t.desc}</p>
       </div>`;
@@ -398,7 +578,15 @@
       if (id === 'meds') {
         const list = getDB('meds_list', []);
         const today = new Date().toISOString().slice(0, 10);
+        const notifStatus = ('Notification' in window) ? Notification.permission : 'unsupported';
         body.innerHTML = `
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button class="btn btn-sm ${notifStatus === 'granted' ? 'btn-primary' : ''}" onclick="reqNotifPermission()">
+              ${notifStatus === 'granted' ? '🔔 Notificaciones activas' : '🔔 Activar notificaciones'}
+            </button>
+            <button class="btn btn-sm" onclick="testAlarmSound()">🔊 Probar sonido</button>
+          </div>
+          <p class="muted" style="margin-bottom:8px;">Cuando llegue la hora, sonará una alarma y verás la notificación (mantén Kipa abierta o en segundo plano).</p>
           <div class="row">
             <div><label>Medicamento y dosis</label><input id="mNom" placeholder="Ej: Losartán 50mg" /></div>
             <div><label>Horario</label><input id="mHor" type="time" value="08:00" /></div>
@@ -408,7 +596,7 @@
             ${list.length ? list.map((m, i) => `
               <div class="list-item">
                 <div>
-                  <strong>${m.nom}</strong> <span class="muted">• ${m.hor}</span><br/>
+                  <strong>${m.nom}</strong> <span class="muted">• ⏰ ${m.hor}</span><br/>
                   <span class="muted">${m.taken === today ? '✅ Tomado hoy' : '⏳ Pendiente hoy'}</span>
                 </div>
                 <div style="display:flex; gap:6px;">
@@ -509,22 +697,27 @@
       }
 
       if (id === 'presupuesto') {
-        const p = getDB('pres', { ing: 0, fij: 0, var: 0 });
-        const disp = Number(p.ing) - Number(p.fij) - Number(p.var);
+        const p = getDB('pres', { ing: 0, fij: 0, com: 0, var: 0 });
+        const totalFijos = Number(p.fij) + Number(p.com);
+        const disp = Number(p.ing) - totalFijos - Number(p.var);
         body.innerHTML = `
-          <label>Ingresos mensuales ($)</label><input id="pIng" type="number" value="${p.ing}" />
+          <label>Ingresos mensuales ($)</label>
+          <input id="pIng" type="number" value="${p.ing}" placeholder="Ej: 600000" />
           <div class="row">
-            <div><label>Gastos fijos (arriendo, cuentas)</label><input id="pFij" type="number" value="${p.fij}" /></div>
-            <div><label>Gastos variables (comida, transporte)</label><input id="pVar" type="number" value="${p.var}" /></div>
+            <div><label>Gastos fijos: arriendo y cuentas ($)</label><input id="pFij" type="number" value="${p.fij}" placeholder="Ej: 250000" /></div>
+            <div><label>Gasto fijo: comida / supermercado ($)</label><input id="pCom" type="number" value="${p.com}" placeholder="Ej: 150000" /></div>
           </div>
+          <label>Gastos variables: salidas, gustos, imprevistos ($)</label>
+          <input id="pVar" type="number" value="${p.var}" placeholder="Ej: 50000" />
           <button class="btn btn-primary mt" onclick="calcPres()">Calcular disponible</button>
           <div class="alert ${disp >= 0 ? 'alert-ok' : 'alert-danger'}">
+            <strong>Total gastos fijos (incluye comida):</strong> $${totalFijos.toLocaleString('es-CL')}<br/>
             <strong>Saldo disponible:</strong> $${disp.toLocaleString('es-CL')}
           </div>`;
       }
     }
 
-    // Funciones de cada módulo
+    // Funciones de módulos
     function analyzeScam() {
       const txt = (document.getElementById('scamInput').value || '').toLowerCase();
       if (!txt.trim()) return;
@@ -597,9 +790,10 @@
     function markMed(i) {
       const today = new Date().toISOString().slice(0, 10);
       const list = getDB('meds_list', []);
+      if (!list[i]) return;
       list[i].taken = list[i].taken === today ? '' : today;
       setDB('meds_list', list);
-      renderToolBody('meds');
+      if (currentTool === 'meds') renderToolBody('meds');
     }
     function delMed(i) {
       const list = getDB('meds_list', []);
@@ -687,9 +881,61 @@
       setDB('pres', {
         ing: Number(document.getElementById('pIng').value) || 0,
         fij: Number(document.getElementById('pFij').value) || 0,
+        com: Number(document.getElementById('pCom').value) || 0,
         var: Number(document.getElementById('pVar').value) || 0
       });
       renderToolBody('presupuesto');
+    }
+
+    // ====== KIPA IA LOCAL ======
+    let chatHistory = [
+      { role: 'ai', text: '¡Hola! Soy **Kipa IA**, tu orientador offline. Puedo ayudarte con dudas de estafas, emergencias, salud, remedios, trámites o presupuesto. ¿En qué te ayudo hoy?' }
+    ];
+
+    function openAIModal() {
+      document.getElementById('aiModal').classList.add('active');
+      renderChat();
+    }
+
+    function renderChat() {
+      const box = document.getElementById('chatBox');
+      box.innerHTML = chatHistory.map(m =>
+        `<div class="msg ${m.role === 'ai' ? 'msg-ai' : 'msg-user'}">${m.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>`
+      ).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendUserAI() {
+      const inp = document.getElementById('aiInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      askAI(txt);
+    }
+
+    function askAI(q) {
+      chatHistory.push({ role: 'user', text: q });
+      const l = q.toLowerCase();
+      let ans = 'Puedo orientarte en **Seguridad** (estafas, emergencias, teléfonos), **Salud** (ficha médica, remedios con alarma, presión), **Trámites** (cartas formales, checklists) o **Presupuesto**. Prueba escribirme por ejemplo *"creo que es una estafa"* o *"cómo activo mi alarma"*.';
+
+      if (/estafa|fraude|link|sms|banco|clave|sospech/.test(l)) {
+        ans = 'Si recibiste un mensaje sospechoso: **no hagas clic en el enlace ni entregues claves o códigos**. Abre el módulo **Escudo Anti-Estafas** y pega el texto ahí para que revise las señales de peligro.';
+      } else if (/emergencia|sismo|terremoto|ambulancia|bombero|carabinero|131|132|133|sos|linterna/.test(l)) {
+        ans = 'En una emergencia en Chile llama directo desde **Teléfonos Clave**: **131** SAMU, **132** Bomberos, **133** Carabineros o **1455** Violencia de Género. También tienes el **Kit de Emergencia Offline** con linterna y modo SOS.';
+      } else if (/remedio|medicamento|pastilla|dosis|alarma|sonido|notificaci/.test(l)) {
+        ans = 'Ve a **Recordatorio de Remedios**, toca **Activar notificaciones** y **Probar sonido**. Agrega tu remedio con horario y Kipa hará sonar una alarma cuando sea la hora (mantén la app abierta o en segundo plano).';
+      } else if (/presupuesto|plata|dinero|gasto|comida|sueldo|ahorro/.test(l)) {
+        ans = 'En la **Calculadora de Presupuesto** ya está incluida la **comida/supermercado como gasto fijo** junto con arriendo y cuentas. Ingresa tus datos para ver al instante cuánto te queda disponible este mes.';
+      } else if (/trámite|tramite|carta|contrato|burocracia|cédula|cedula|licencia/.test(l)) {
+        ans = 'Si tienes una carta o correo difícil de entender, pégalo en el **Traductor de Burocracia** para sacar fechas, montos y plazos. Para documentos necesarios usa **Checklist de Trámites**.';
+      } else if (/salud|alergia|presión|presion|ficha|síntoma|sintoma/.test(l)) {
+        ans = 'Guarda tus alergias y contacto de emergencia en **Ficha de Salud**, y lleva tu historial de mediciones en **Presión y Síntomas** para mostrarlo en tu próxima consulta.';
+      } else if (/hola|buenas|gracias|quién eres|quien eres/.test(l)) {
+        ans = '¡Con gusto! Soy **Kipa IA**, funciono directo en tu dispositivo sin enviar tus datos a internet. Cuéntame qué necesitas resolver.';
+      }
+
+      chatHistory.push({ role: 'ai', text: ans });
+      renderChat();
     }
 
     render();
