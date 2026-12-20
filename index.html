@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="google-site-verification" content="UXK0Jjh_TJfOnfonIPkFnNN_k7hMkzMzYf7jM8As82w" />
   <title>Kipa – Todo lo esencial, en tu dispositivo</title>
-  <meta name="description" content="Kipa: Tu super-app ciudadana gratuita, privada y offline con Kipa IA, clima en vivo, deportes, ofertas, salud, emergencias y utilidades." />
+  <meta name="description" content="Kipa: Tu super-app ciudadana gratuita, privada y offline con Kipa IA, clima en vivo, bloqueo local, respaldo de datos, deportes, ofertas y salud." />
   <meta name="theme-color" content="#0F766E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,203 +15,143 @@
   <link rel="apple-touch-icon" href="icon.svg" />
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #0f766e;
-      --primary-hover: #0d9488;
-      --primary-soft: #ccfbf1;
-      --accent: #f59e0b;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --warn-bg: #fffbeb;
-      --ok: #16a34a;
-      --ok-bg: #f0fdf4;
-      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-      --shadow-hover: 0 10px 26px rgba(15, 118, 110, 0.14);
+      --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --primary: #0f766e; --primary-soft: #ccfbf1; --accent: #f59e0b;
+      --danger: #dc2626; --danger-bg: #fef2f2; --warn-bg: #fffbeb; --ok: #16a34a; --ok-bg: #f0fdf4;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06); --shadow-hover: 0 10px 26px rgba(15, 118, 110, 0.14);
     }
     html.dark {
-      --bg: #0b1120;
-      --card: #111827;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #1e293b;
-      --primary-soft: #134e4a;
-      --danger-bg: #450a0a;
-      --warn-bg: #451a03;
-      --ok-bg: #052e16;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-      --shadow-hover: 0 10px 28px rgba(20, 184, 166, 0.22);
+      --bg: #0b1120; --card: #111827; --text: #f8fafc; --muted: #94a3b8; --border: #1e293b;
+      --primary-soft: #134e4a; --danger-bg: #450a0a; --warn-bg: #451a03; --ok-bg: #052e16;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35); --shadow-hover: 0 10px 28px rgba(20, 184, 166, 0.22);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 96px; line-height: 1.5; }
-
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    html.dark header { background: rgba(17, 24, 39, 0.88); }
+    html.dark header { background: rgba(17, 24, 39, 0.9); }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 2px 8px rgba(15,118,110,0.25); }
-    .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; line-height: 1.1; }
     .brand span { font-size: 0.72rem; color: var(--muted); display: block; }
-    .hdr-actions { display: flex; gap: 8px; }
-
+    .hdr-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
     .btn {
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      padding: 8px 13px; border-radius: 11px; font-size: 0.84rem; font-weight: 600;
-      cursor: pointer; transition: 0.16s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 12px; border-radius: 10px; font-size: 0.83rem; font-weight: 600;
+      cursor: pointer; transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
-    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn:hover { opacity: 0.92; }
     .btn-primary { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; border: none; }
     .btn-danger { background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff; border: none; }
-    .btn-sm { padding: 6px 11px; font-size: 0.78rem; }
-
-    main { max-width: 980px; margin: 0 auto; padding: 18px 16px; }
-
+    .btn-wa { background: #16a34a; color: #fff; border: none; }
+    .btn-sm { padding: 5px 10px; font-size: 0.77rem; }
+    main { max-width: 980px; margin: 0 auto; padding: 16px; }
     .hero {
       background: linear-gradient(135deg, #0f766e 0%, #0d9488 52%, #0284c7 100%);
-      color: #ffffff; border-radius: 20px; padding: 24px 22px; margin-bottom: 16px;
-      box-shadow: 0 12px 28px rgba(15, 118, 110, 0.24);
-      position: relative; overflow: hidden;
+      color: #fff; border-radius: 20px; padding: 22px; margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(15, 118, 110, 0.22);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
     }
-    .hero::after {
-      content: ""; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px;
-      background: rgba(255, 255, 255, 0.1); border-radius: 50%;
+    .hero h2 { font-size: 1.42rem; font-weight: 800; margin-bottom: 4px; }
+    .hero p { opacity: 0.94; font-size: 0.9rem; max-width: 520px; }
+    .weather-chip {
+      background: rgba(255,255,255,0.18); backdrop-filter: blur(6px); border-radius: 14px;
+      padding: 10px 14px; min-width: 170px; text-align: right;
     }
-    .hero h2 { font-size: 1.48rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; position: relative; z-index: 1; }
-    .hero p { opacity: 0.94; font-size: 0.92rem; max-width: 620px; position: relative; z-index: 1; }
-    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; position: relative; z-index: 1; }
-    .pill { background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; backdrop-filter: blur(4px); }
-
-    .tabs {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
-      scrollbar-width: none;
+    .weather-chip strong { font-size: 1.3rem; display: block; line-height: 1.1; }
+    .weather-chip select {
+      margin-top: 6px; padding: 3px 6px; font-size: 0.75rem; border-radius: 8px;
+      background: rgba(255,255,255,0.92); color: #0f172a; border: none; width: auto;
     }
+    .search-bar {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 0.92rem; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      white-space: nowrap; padding: 8px 15px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--card); color: var(--text);
-      font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 0.15s;
+      white-space: nowrap; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
-    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(15,118,110,0.25); }
-
-    .cat-title {
-      font-size: 0.82rem; font-weight: 800; color: var(--muted);
-      text-transform: uppercase; letter-spacing: 0.06em; margin: 18px 0 10px;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .cat-title { font-size: 0.8rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 16px 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; box-shadow: var(--shadow); cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      padding: 16px; box-shadow: var(--shadow); cursor: pointer; position: relative;
+      transition: transform 0.15s, border-color 0.15s;
     }
-    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--primary); }
-    .icon-box {
-      width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem; margin-bottom: 12px;
+    .card:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--shadow-hover); }
+    .fav-btn {
+      position: absolute; top: 12px; right: 12px; background: transparent; border: none;
+      font-size: 1.15rem; cursor: pointer; opacity: 0.55; transition: 0.15s;
     }
+    .fav-btn.active { opacity: 1; }
+    .icon-box { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 10px; }
     .bg-seguridad { background: rgba(239, 68, 68, 0.12); }
     .bg-salud { background: rgba(236, 72, 153, 0.12); }
     .bg-tramites { background: rgba(14, 165, 233, 0.12); }
     .bg-utilidades { background: rgba(245, 158, 11, 0.14); }
     .bg-estilo { background: rgba(139, 92, 246, 0.14); }
-    .card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
-    .card p { font-size: 0.84rem; color: var(--muted); }
-
-    .panel {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 20px; box-shadow: var(--shadow); margin-top: 6px;
-    }
-    .panel-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 10px; }
-    .panel-hdr h2 { font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    label { display: block; font-size: 0.83rem; font-weight: 600; margin: 10px 0 4px; }
-    input, textarea, select {
-      width: 100%; padding: 10px 12px; border-radius: 11px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.92rem;
-    }
-    input:focus, textarea:focus { outline: 2px solid rgba(15, 118, 110, 0.35); border-color: var(--primary); }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 3px; padding-right: 24px; }
+    .card p { font-size: 0.82rem; color: var(--muted); }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); margin-top: 6px; }
+    .panel-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+    .panel-hdr h2 { font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin: 10px 0 4px; }
+    input, textarea, select { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.92rem; }
     textarea { min-height: 95px; resize: vertical; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
-
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } .weather-chip { text-align: left; } }
     .alert { padding: 12px 14px; border-radius: 12px; margin-top: 12px; font-size: 0.9rem; border: 1px solid var(--border); background: var(--bg); }
     .alert-danger { background: var(--danger-bg); border-color: var(--danger); }
     .alert-warn { background: var(--warn-bg); border-color: var(--accent); }
     .alert-ok { background: var(--ok-bg); border-color: var(--ok); }
-
-    .list-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
-      margin-top: 8px; background: var(--bg);
-    }
-    .phone-btn {
-      display: flex; align-items: center; justify-content: space-between; text-decoration: none;
-      color: var(--text); padding: 13px 15px; border: 1px solid var(--border);
-      border-radius: 13px; background: var(--bg); margin-top: 8px; font-weight: 600; transition: 0.15s;
-    }
-    .phone-btn:hover { border-color: var(--primary); transform: translateX(3px); }
-    .phone-btn span.num { background: var(--primary); color: #fff; padding: 4px 11px; border-radius: 9px; font-size: 0.85rem; }
-    .check-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
-    .check-row input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--primary); }
-
-    .quote-box {
-      background: linear-gradient(135deg, rgba(15,118,110,0.08), rgba(14,165,233,0.08));
-      border: 1px solid var(--border); border-radius: 16px; padding: 20px; text-align: center;
-      font-size: 1.08rem; font-weight: 600; margin-bottom: 14px;
-    }
-
-    .sos-overlay {
-      position: fixed; inset: 0; z-index: 120; background: #fff; color: #000;
-      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
-    }
+    .list-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 12px; margin-top: 8px; background: var(--bg); }
+    .phone-btn { display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: var(--text); padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); margin-top: 8px; font-weight: 600; }
+    .phone-btn span.num { background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.84rem; }
+    .check-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
+    .quote-box { background: linear-gradient(135deg, rgba(15,118,110,0.08), rgba(14,165,233,0.08)); border: 1px solid var(--border); border-radius: 16px; padding: 18px; text-align: center; font-size: 1.05rem; font-weight: 600; margin-bottom: 12px; }
+    .sos-overlay { position: fixed; inset: 0; z-index: 120; background: #fff; color: #000; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
     .sos-overlay.active { display: flex; }
     .sos-blink { animation: blink 0.55s infinite; }
     @keyframes blink { 0%, 49% { background: #dc2626; color: #fff; } 50%, 100% { background: #ffffff; color: #dc2626; } }
-
-    .modal-bg {
-      position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.55); backdrop-filter: blur(3px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
-    }
+    .lock-screen { position: fixed; inset: 0; z-index: 150; background: var(--bg); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .lock-screen.active { display: flex; }
+    .modal-bg { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.55); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.active { display: flex; }
-    .modal {
-      background: var(--card); color: var(--text); border-radius: 18px; max-width: 480px; width: 100%;
-      padding: 20px; border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(0,0,0,0.3);
-    }
-
-    .ai-fab {
-      position: fixed; right: 18px; bottom: 18px; z-index: 60;
-      background: linear-gradient(135deg, #0f766e, #0284c7); color: #fff;
-      border: none; border-radius: 999px; padding: 12px 18px; font-weight: 700; font-size: 0.9rem;
-      box-shadow: 0 10px 26px rgba(15, 118, 110, 0.38); cursor: pointer;
-      display: flex; align-items: center; gap: 8px; transition: transform 0.16s;
-    }
-    .ai-fab:hover { transform: scale(1.04); }
-
-    .chat-box {
-      height: 330px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
-      padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; margin: 10px 0;
-    }
-    .msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 0.88rem; line-height: 1.45; }
+    .modal { background: var(--card); color: var(--text); border-radius: 18px; max-width: 470px; width: 100%; padding: 20px; border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(0,0,0,0.3); }
+    .ai-fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; background: linear-gradient(135deg, #0f766e, #0284c7); color: #fff; border: none; border-radius: 999px; padding: 12px 18px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 10px 26px rgba(15, 118, 110, 0.38); cursor: pointer; }
+    .chat-box { height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; margin: 10px 0; }
+    .msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 0.88rem; }
     .msg-ai { align-self: flex-start; background: var(--card); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
     .msg-user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
     .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-    .chip {
-      font-size: 0.75rem; padding: 5px 10px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer;
-    }
-    .chip:hover { border-color: var(--primary); color: var(--primary); }
-
+    .chip { font-size: 0.75rem; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; }
     .muted { color: var(--muted); font-size: 0.82rem; }
     .mt { margin-top: 12px; }
     .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); margin-bottom: 4px; }
   </style>
 </head>
 <body>
+  <!-- Pantalla de Bloqueo / Inicio de Sesión Local -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="modal" style="max-width:360px; text-align:center;">
+      <img src="icon.svg" alt="Kipa" style="width:52px;height:52px;border-radius:14px;margin-bottom:10px;" />
+      <h2 style="margin-bottom:4px;">Kipa Protegida</h2>
+      <p class="muted" id="lockSubtitle">Ingresa tu contraseña o PIN local para desbloquear tus datos.</p>
+      <input id="lockInput" type="password" placeholder="Tu PIN o contraseña" style="margin-top:14px; text-align:center;" onkeydown="if(event.key==='Enter')unlockApp()" />
+      <button class="btn btn-primary mt" style="width:100%;" onclick="unlockApp()">Desbloquear</button>
+      <div id="lockErr" class="muted" style="color:var(--danger);margin-top:8px;"></div>
+    </div>
+  </div>
+
   <header>
     <div class="brand" onclick="goHome()">
       <img src="icon.svg" alt="Kipa" />
@@ -221,8 +161,9 @@
       </div>
     </div>
     <div class="hdr-actions">
+      <button class="btn btn-sm" onclick="openAccountModal()" title="Seguridad y respaldo">🔒</button>
       <button class="btn btn-primary btn-sm" id="installBtn" onclick="openInstallModal()">Instalar</button>
-      <button class="btn btn-sm" onclick="toggleTheme()" id="themeBtn">Tema</button>
+      <button class="btn btn-sm" onclick="toggleTheme()">Tema</button>
     </div>
   </header>
 
@@ -235,41 +176,63 @@
     <button class="btn btn-danger" onclick="closeSOS()">Apagar y volver</button>
   </div>
 
+  <!-- Modal Alarma -->
   <div class="modal-bg" id="alarmModal">
     <div class="modal" style="text-align:center;">
-      <div style="font-size:2.8rem; margin-bottom:6px;">⏰💊</div>
-      <h3 id="alarmTitle" style="margin-bottom:6px;">¡Hora de tu medicamento!</h3>
-      <p id="alarmDesc" class="muted" style="margin-bottom:14px;"></p>
+      <div style="font-size:2.6rem;">⏰💊</div>
+      <h3 id="alarmTitle">¡Hora de tu medicamento!</h3>
+      <p id="alarmDesc" class="muted" style="margin:6px 0 14px;"></p>
       <button class="btn btn-primary" style="width:100%;" onclick="confirmAlarmTaken()">Marcar como tomado y silenciar</button>
       <button class="btn mt" style="width:100%;" onclick="stopAlarmSound();document.getElementById('alarmModal').classList.remove('active')">Cerrar</button>
     </div>
   </div>
 
+  <!-- Modal Cuenta / Bloqueo / Respaldo -->
+  <div class="modal-bg" id="accountModal" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3>🔒 Seguridad y Respaldo</h3>
+        <button class="btn btn-sm" onclick="document.getElementById('accountModal').classList.remove('active')">✕</button>
+      </div>
+      <div class="alert">
+        <strong>Inicio de sesión / Bloqueo local</strong>
+        <p class="muted" style="margin:4px 0 8px;">Protege tus datos en este dispositivo con una contraseña cifrada (no se envía a internet).</p>
+        <input id="newPass" type="password" placeholder="Nueva contraseña o PIN" />
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="setLocalPass()">Guardar / Activar bloqueo</button>
+          <button class="btn btn-sm" onclick="removeLocalPass()">Desactivar bloqueo</button>
+        </div>
+        <div id="passMsg" class="muted mt"></div>
+      </div>
+      <div class="alert">
+        <strong>Respaldo de tus datos (.json)</strong>
+        <p class="muted" style="margin:4px 0 8px;">Guarda una copia de tu ficha médica, notas, remedios y presupuesto, o restáuralos en otro celular.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="exportBackup()">⬇ Descargar respaldo</button>
+          <label class="btn btn-sm" style="margin:0;cursor:pointer;">
+            ⬆ Restaurar respaldo <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Instalar -->
   <div class="modal-bg" id="installModal" onclick="if(event.target===this)this.classList.remove('active')">
     <div class="modal">
       <h3 style="margin-bottom:6px;">Instalar Kipa en tu celular</h3>
-      <p class="muted" style="margin-bottom:12px;">Gratis, sin anuncios y funciona offline guardando todo solo en tu equipo.</p>
-      <div class="alert">
-        <strong>En iPhone / iPad (Safari):</strong><br/>
-        1. Toca <strong>Compartir</strong> (cuadro con flecha arriba).<br/>
-        2. Elige <strong>"Agregar a inicio"</strong>.
-      </div>
-      <div class="alert">
-        <strong>En Android (Chrome / Brave):</strong><br/>
-        1. Toca el menú <strong>⋮</strong> arriba a la derecha.<br/>
-        2. Elige <strong>"Instalar app"</strong> o <strong>"Agregar a pantalla principal"</strong>.
-      </div>
+      <p class="muted" style="margin-bottom:12px;">Gratis, sin anuncios y funciona offline guardando todo en tu equipo.</p>
+      <div class="alert"><strong>iPhone / iPad (Safari):</strong><br/>1. Toca <strong>Compartir</strong>.<br/>2. Elige <strong>"Agregar a inicio"</strong>.</div>
+      <div class="alert"><strong>Android (Chrome / Brave):</strong><br/>1. Toca el menú <strong>⋮</strong>.<br/>2. Elige <strong>"Instalar app"</strong> o <strong>"Agregar a pantalla principal"</strong>.</div>
       <button class="btn btn-primary mt" style="width:100%;" onclick="document.getElementById('installModal').classList.remove('active')">Entendido</button>
     </div>
   </div>
 
+  <!-- Modal Kipa IA -->
   <div class="modal-bg" id="aiModal" onclick="if(event.target===this)this.classList.remove('active')">
     <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <h3 style="font-size:1.1rem;">✨ Kipa IA</h3>
-          <span class="muted">Conversacional • Clima en vivo • Orientación</span>
-        </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div><h3 style="font-size:1.1rem;">✨ Kipa IA</h3><span class="muted">Conversacional • Clima en vivo • Orientación</span></div>
         <button class="btn btn-sm" onclick="document.getElementById('aiModal').classList.remove('active')">✕</button>
       </div>
       <div class="chat-box" id="chatBox"></div>
@@ -278,9 +241,8 @@
         <button class="chip" onclick="askAI('Dame una frase motivacional')">💪 Motívame</button>
         <button class="chip" onclick="askAI('Quiero ver deportes')">🏀 Deportes</button>
         <button class="chip" onclick="askAI('¿Dónde hay ofertas?')">🏷 Ofertas</button>
-        <button class="chip" onclick="askAI('Creo que me enviaron una estafa')">🛡 Estafa</button>
       </div>
-      <form onsubmit="event.preventDefault(); sendUserAI();" style="display:flex; gap:8px;">
+      <form onsubmit="event.preventDefault(); sendUserAI();" style="display:flex;gap:8px;">
         <input id="aiInput" placeholder="Conversemos... pregúntame lo que quieras" autocomplete="off" />
         <button class="btn btn-primary" type="submit">Enviar</button>
       </form>
@@ -288,129 +250,171 @@
   </div>
 
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
     let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
     function openInstallModal() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.finally(() => { deferredPrompt = null; });
-      } else {
-        document.getElementById('installModal').classList.add('active');
-      }
+      if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(() => deferredPrompt = null); }
+      else document.getElementById('installModal').classList.add('active');
     }
 
-    function applyTheme(t) {
-      document.documentElement.className = t;
-      localStorage.setItem('kipa_theme', t);
-    }
+    function applyTheme(t) { document.documentElement.className = t; localStorage.setItem('kipa_theme', t); }
     applyTheme(localStorage.getItem('kipa_theme') || 'light');
-    function toggleTheme() {
-      applyTheme(document.documentElement.className === 'dark' ? 'light' : 'dark');
-    }
+    function toggleTheme() { applyTheme(document.documentElement.className === 'dark' ? 'light' : 'dark'); }
 
-    const getDB = (k, def) => {
-      try { return JSON.parse(localStorage.getItem('kipa_' + k)) ?? def; } catch { return def; }
-    };
+    const getDB = (k, def) => { try { return JSON.parse(localStorage.getItem('kipa_' + k)) ?? def; } catch { return def; } };
     const setDB = (k, v) => localStorage.setItem('kipa_' + k, JSON.stringify(v));
 
-    // ====== NOTIFICACIONES Y ALARMA SONORA ======
-    let alarmInterval = null;
-    let activeAlarmIdx = null;
-    let lastCheckedMin = '';
+    // ====== BLOQUEO / SESIÓN LOCAL CIFRADA (SHA-256) ======
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    function openAccountModal() {
+      document.getElementById('passMsg').textContent = localStorage.getItem('kipa_pass_hash') ? 'Bloqueo local: ACTIVADO' : 'Bloqueo local: desactivado';
+      document.getElementById('accountModal').classList.add('active');
+    }
+    async function setLocalPass() {
+      const p = document.getElementById('newPass').value.trim();
+      if (p.length < 4) { document.getElementById('passMsg').textContent = 'Usa al menos 4 caracteres.'; return; }
+      localStorage.setItem('kipa_pass_hash', await sha256(p));
+      document.getElementById('newPass').value = '';
+      document.getElementById('passMsg').textContent = '✅ Bloqueo activado. Se pedirá al abrir Kipa.';
+    }
+    function removeLocalPass() {
+      localStorage.removeItem('kipa_pass_hash');
+      document.getElementById('passMsg').textContent = 'Bloqueo desactivado.';
+    }
+    async function unlockApp() {
+      const p = document.getElementById('lockInput').value;
+      const hash = await sha256(p);
+      if (hash === localStorage.getItem('kipa_pass_hash')) {
+        document.getElementById('lockScreen').classList.remove('active');
+        document.getElementById('lockInput').value = '';
+        document.getElementById('lockErr').textContent = '';
+      } else {
+        document.getElementById('lockErr').textContent = 'Contraseña incorrecta.';
+      }
+    }
+    if (localStorage.getItem('kipa_pass_hash')) {
+      document.getElementById('lockScreen').classList.add('active');
+    }
 
+    // ====== RESPALDO EXPORTAR / IMPORTAR ======
+    function exportBackup() {
+      const data = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k.startsWith('kipa_')) data[k] = localStorage.getItem(k);
+      }
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'kipa-respaldo-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+    }
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          Object.keys(data).forEach(k => { if (k.startsWith('kipa_')) localStorage.setItem(k, data[k]); });
+          alert('Respaldo restaurado correctamente.');
+          location.reload();
+        } catch { alert('Archivo de respaldo inválido.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    // ====== CLIMA EN VIVO WIDGET ======
+    const CITIES = {
+      santiago: [-33.4489, -70.6693, 'Santiago'],
+      valparaiso: [-33.0472, -71.6127, 'Valparaíso'],
+      concepcion: [-36.8201, -73.0444, 'Concepción'],
+      temuco: [-38.7359, -72.5904, 'Temuco'],
+      valdivia: [-39.8142, -73.2459, 'Valdivia'],
+      antofagasta: [-23.6509, -70.3975, 'Antofagasta'],
+      la_serena: [-29.9027, -71.2519, 'La Serena']
+    };
+    let weatherState = { city: localStorage.getItem('kipa_city') || 'santiago', temp: '--', desc: 'Cargando...' };
+    async function loadHomeWeather(city) {
+      weatherState.city = city;
+      localStorage.setItem('kipa_city', city);
+      const c = CITIES[city] || CITIES.santiago;
+      try {
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c[0]}&longitude=${c[1]}&current=temperature_2m,weather_code&timezone=auto`);
+        const d = await res.json();
+        const code = d.current.weather_code;
+        weatherState.temp = Math.round(d.current.temperature_2m) + '°C';
+        weatherState.desc = code >= 51 ? '🌧 Lluvia' : (code >= 1 && code <= 3 ? '⛅ Nublado' : '☀️ Despejado');
+      } catch {
+        weatherState.temp = '--';
+        weatherState.desc = 'Sin conexión';
+      }
+      if (!currentTool) render();
+    }
+
+    // ====== NOTIFICACIONES Y ALARMA ======
+    let alarmInterval = null, activeAlarmIdx = null, lastCheckedMin = '';
     function playBeep() {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
         osc.frequency.setValueAtTime(880, ctx.currentTime);
         gain.gain.setValueAtTime(0.25, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.45);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.45);
       } catch (e) {}
     }
     function testAlarmSound() { playBeep(); setTimeout(playBeep, 520); }
     function stopAlarmSound() { if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; } }
-
     function reqNotifPermission() {
-      if (!('Notification' in window)) {
-        alert('Tu navegador no soporta notificaciones, pero igual sonará la alarma dentro de Kipa.');
-        return;
-      }
-      if (Notification.permission === 'denied') {
-        alert('Las notificaciones están bloqueadas. En PC, haz clic en el ícono de ajustes o candado junto a la dirección del sitio y cambia "Notificaciones" a "Permitir".');
-        return;
-      }
+      if (!('Notification' in window)) return alert('Tu navegador no soporta notificaciones.');
+      if (Notification.permission === 'denied') return alert('Permite las notificaciones desde el candado en la barra de direcciones.');
       Notification.requestPermission().then(res => {
-        if (res === 'granted') {
-          new Notification('Kipa Recordatorios', {
-            body: '¡Listo! Te avisaremos en tu dispositivo a la hora de tus remedios.',
-            icon: 'icon.svg'
-          });
-        }
+        if (res === 'granted') new Notification('Kipa Recordatorios', { body: '¡Notificaciones activadas!', icon: 'icon.svg' });
         render();
       });
     }
-
     function triggerMedAlarm(med, idx) {
       activeAlarmIdx = idx;
       document.getElementById('alarmTitle').textContent = '¡Hora de: ' + med.nom + '!';
       document.getElementById('alarmDesc').textContent = 'Programado a las ' + med.hor + '.';
       document.getElementById('alarmModal').classList.add('active');
-      stopAlarmSound();
-      playBeep();
-      alarmInterval = setInterval(playBeep, 1800);
+      stopAlarmSound(); playBeep(); alarmInterval = setInterval(playBeep, 1800);
       if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification('Recordatorio Kipa', { body: 'Es hora de tomar: ' + med.nom + ' (' + med.hor + ')', icon: 'icon.svg' });
-        } catch (e) {}
+        try { new Notification('Recordatorio Kipa', { body: med.nom + ' (' + med.hor + ')', icon: 'icon.svg' }); } catch (e) {}
       }
     }
-
     function confirmAlarmTaken() {
-      stopAlarmSound();
-      document.getElementById('alarmModal').classList.remove('active');
+      stopAlarmSound(); document.getElementById('alarmModal').classList.remove('active');
       if (activeAlarmIdx !== null) { markMed(activeAlarmIdx); activeAlarmIdx = null; }
     }
-
     setInterval(() => {
       const now = new Date();
       const curTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       const today = now.toISOString().slice(0, 10);
-      const stamp = `${today}_${curTime}`;
-      if (stamp === lastCheckedMin) return;
-      lastCheckedMin = stamp;
-      getDB('meds_list', []).forEach((m, i) => {
-        if (m.hor === curTime && m.taken !== today) triggerMedAlarm(m, i);
-      });
+      if (`${today}_${curTime}` === lastCheckedMin) return;
+      lastCheckedMin = `${today}_${curTime}`;
+      getDB('meds_list', []).forEach((m, i) => { if (m.hor === curTime && m.taken !== today) triggerMedAlarm(m, i); });
     }, 20000);
 
-    // ====== FRASES MOTIVACIONALES ======
+    // ====== DATOS ======
     const QUOTES = [
       'Un paso pequeño cada día termina logrando cambios enormes.',
       'No necesitas tener todo resuelto hoy; enfócate solo en el siguiente paso.',
       'La constancia le gana al talento cuando el talento no se esfuerza.',
       'Descansar también es parte de avanzar. Cuida tu mente y tu cuerpo.',
       'Todo lo que hoy parece difícil, mañana será parte de tu fuerza.',
-      'Hazlo con calma, hazlo con ganas, pero hazlo.',
-      'Confía en el proceso: cada esfuerzo suma aunque aún no lo veas.',
-      'Eres más capaz de lo que tus dudas te dejan creer.'
+      'Hazlo con calma, hazlo con ganas, pero hazlo.'
     ];
     let quoteIdx = Math.floor(Math.random() * QUOTES.length);
+    const shareWA = (txt) => window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
 
-    // ====== CATÁLOGO ======
     const CATEGORIES = [
       { id: 'all', name: 'Todas' },
       { id: 'seguridad', name: 'Seguridad' },
@@ -419,76 +423,85 @@
       { id: 'utilidades', name: 'Utilidades' },
       { id: 'estilo', name: 'Deportes y Día a Día' }
     ];
-
     const TOOLS = [
-      { id: 'estafas', cat: 'seguridad', icon: '🛡️', title: 'Escudo Anti-Estafas', desc: 'Analiza mensajes de WhatsApp, SMS o correo y detecta señales de peligro.' },
-      { id: 'emergencia', cat: 'seguridad', icon: '🎒', title: 'Kit de Emergencia Offline', desc: 'Checklist de mochila, pantalla linterna y modo SOS parpadeante.' },
-      { id: 'telefonos', cat: 'seguridad', icon: '📞', title: 'Teléfonos Clave (1 toque)', desc: 'Llamada directa a SAMU, Bomberos, Carabineros y líneas de apoyo.' },
-      { id: 'planfam', cat: 'seguridad', icon: '🏠', title: 'Plan Familiar', desc: 'Punto de encuentro y contacto fuera de la ciudad para emergencias.' },
-
-      { id: 'salud', cat: 'salud', icon: '❤️', title: 'Ficha de Salud', desc: 'Alergias, medicamentos, grupo sanguíneo y contacto de emergencia.' },
-      { id: 'meds', cat: 'salud', icon: '💊', title: 'Recordatorio de Remedios', desc: 'Horarios con alarma sonora y notificación para no olvidar tus dosis.' },
-      { id: 'signos', cat: 'salud', icon: '🩺', title: 'Presión y Síntomas', desc: 'Historial guardado en tu equipo para mostrar en tu consulta médica.' },
-
-      { id: 'burocracia', cat: 'tramites', icon: '📄', title: 'Traductor de Burocracia', desc: 'Pega una carta o contrato y detecta fechas límite, montos y plazos.' },
-      { id: 'comunitario', cat: 'tramites', icon: '🤝', title: 'Organizador Comunitario', desc: 'Actas de reunión rápidas y control simple de ingresos y gastos.' },
-      { id: 'checktramites', cat: 'tramites', icon: '✅', title: 'Checklist de Trámites', desc: 'Requisitos listos para cédula, licencia de conducir y beneficios.' },
-      { id: 'directorio', cat: 'tramites', icon: '📒', title: 'Agenda de Contactos Útiles', desc: 'Guarda teléfonos de vecinos, CESFAM, municipio o servicios.' },
-
-      { id: 'notas', cat: 'utilidades', icon: '📝', title: 'Notas Rápidas Privadas', desc: 'Bloc de notas offline con guardado automático en tu dispositivo.' },
-      { id: 'presupuesto', cat: 'utilidades', icon: '💰', title: 'Calculadora de Presupuesto', desc: 'Ordena tus ingresos, gastos fijos (incluida comida) y variables.' },
-
-      { id: 'deportes', cat: 'estilo', icon: '🏀', title: 'Zona de Deportes', desc: 'Accesos rápidos a resultados en vivo de NBA, fútbol chileno e internacional.' },
-      { id: 'motivacion', cat: 'estilo', icon: '💪', title: 'Mensajes Motivacionales', desc: 'Frases diarias para recargar ánimo, copiar o guardar en favoritas.' },
-      { id: 'ofertas', cat: 'estilo', icon: '🏷️', title: 'Ofertas Grandes Tiendas', desc: 'Accesos directos a liquidaciones y lista local para comparar precios.' }
+      { id: 'estafas', cat: 'seguridad', icon: '🛡️', title: 'Escudo Anti-Estafas', desc: 'Analiza mensajes sospechosos y comparte alertas por WhatsApp.' },
+      { id: 'emergencia', cat: 'seguridad', icon: '🎒', title: 'Kit de Emergencia Offline', desc: 'Checklist de mochila, pantalla linterna y modo SOS.' },
+      { id: 'telefonos', cat: 'seguridad', icon: '📞', title: 'Teléfonos Clave (1 toque)', desc: 'SAMU, Bomberos, Carabineros y líneas de apoyo.' },
+      { id: 'planfam', cat: 'seguridad', icon: '🏠', title: 'Plan Familiar', desc: 'Punto de encuentro y contacto fuera de la ciudad.' },
+      { id: 'salud', cat: 'salud', icon: '❤️', title: 'Ficha de Salud', desc: 'Alergias, medicamentos y contacto de emergencia.' },
+      { id: 'meds', cat: 'salud', icon: '💊', title: 'Recordatorio de Remedios', desc: 'Horarios con alarma sonora y notificación.' },
+      { id: 'signos', cat: 'salud', icon: '🩺', title: 'Presión y Síntomas', desc: 'Historial guardado en tu equipo.' },
+      { id: 'burocracia', cat: 'tramites', icon: '📄', title: 'Traductor de Burocracia', desc: 'Extrae fechas límite, montos y plazos de cartas.' },
+      { id: 'comunitario', cat: 'tramites', icon: '🤝', title: 'Organizador Comunitario', desc: 'Actas rápidas y caja chica.' },
+      { id: 'checktramites', cat: 'tramites', icon: '✅', title: 'Checklist de Trámites', desc: 'Requisitos para cédula y licencia de conducir.' },
+      { id: 'directorio', cat: 'tramites', icon: '📒', title: 'Agenda de Contactos Útiles', desc: 'Vecinos, CESFAM, municipio y servicios.' },
+      { id: 'notas', cat: 'utilidades', icon: '📝', title: 'Notas Rápidas Privadas', desc: 'Bloc de notas offline con autoguardado.' },
+      { id: 'presupuesto', cat: 'utilidades', icon: '💰', title: 'Calculadora de Presupuesto', desc: 'Ingresos, gastos fijos (incluida comida) y variables.' },
+      { id: 'deportes', cat: 'estilo', icon: '🏀', title: 'Zona de Deportes', desc: 'NBA, Fútbol Chileno, Premier League y Champions.' },
+      { id: 'motivacion', cat: 'estilo', icon: '💪', title: 'Mensajes Motivacionales', desc: 'Frases diarias para copiar, guardar o compartir.' },
+      { id: 'ofertas', cat: 'estilo', icon: '🏷️', title: 'Ofertas Grandes Tiendas', desc: 'Accesos a liquidaciones y comparador local.' }
     ];
 
-    let currentCat = 'all';
-    let currentTool = null;
-
+    let currentCat = 'all', currentTool = null, searchQuery = '';
     function goHome() { currentTool = null; render(); }
     function setCat(c) { currentCat = c; render(); }
     function openTool(id) { currentTool = id; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function toggleFav(e, id) {
+      e.stopPropagation();
+      const favs = getDB('fav_tools', []);
+      const idx = favs.indexOf(id);
+      if (idx >= 0) favs.splice(idx, 1); else favs.push(id);
+      setDB('fav_tools', favs);
+      render();
+    }
 
     function render() {
       const app = document.getElementById('app');
       if (!currentTool) {
-        const tabsHtml = CATEGORIES.map(c =>
-          `<button class="tab ${currentCat === c.id ? 'active' : ''}" onclick="setCat('${c.id}')">${c.name}</button>`
-        ).join('');
+        const favs = getDB('fav_tools', []);
+        const tabsHtml = CATEGORIES.map(c => `<button class="tab ${currentCat === c.id ? 'active' : ''}" onclick="setCat('${c.id}')">${c.name}</button>`).join('');
+        const q = searchQuery.toLowerCase().trim();
+        const filtered = TOOLS.filter(t => (currentCat === 'all' || t.cat === currentCat) && (!q || (t.title + ' ' + t.desc).toLowerCase().includes(q)));
 
         let contentHtml = '';
-        if (currentCat === 'all') {
+        if (favs.length && !q && currentCat === 'all') {
+          const favList = TOOLS.filter(t => favs.includes(t.id));
+          if (favList.length) contentHtml += `<div class="cat-title">⭐ Favoritos</div><div class="grid">${favList.map(t => cardHtml(t, true)).join('')}</div>`;
+        }
+        if (currentCat === 'all' && !q) {
           CATEGORIES.filter(c => c.id !== 'all').forEach(cat => {
-            const list = TOOLS.filter(t => t.cat === cat.id);
-            contentHtml += `<div class="cat-title">${cat.name}</div><div class="grid">` +
-              list.map(t => cardHtml(t)).join('') + `</div>`;
+            const list = filtered.filter(t => t.cat === cat.id);
+            if (list.length) contentHtml += `<div class="cat-title">${cat.name}</div><div class="grid">${list.map(t => cardHtml(t, favs.includes(t.id))).join('')}</div>`;
           });
         } else {
-          contentHtml = `<div class="grid">` + TOOLS.filter(t => t.cat === currentCat).map(t => cardHtml(t)).join('') + `</div>`;
+          contentHtml += `<div class="grid">${filtered.map(t => cardHtml(t, favs.includes(t.id))).join('') || '<p class="muted">No se encontraron herramientas.</p>'}</div>`;
         }
 
         const notifBanner = ('Notification' in window && Notification.permission !== 'granted') ? `
-          <div class="alert ${Notification.permission === 'denied' ? 'alert-warn' : ''}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div class="alert ${Notification.permission === 'denied' ? 'alert-warn' : ''}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
             <div>
-              <strong>${Notification.permission === 'denied' ? '⚠️ Notificaciones bloqueadas en tu navegador' : '🔔 Activa las notificaciones en tu PC'}</strong><br/>
-              <span class="muted">${Notification.permission === 'denied' ? 'Para recibir recordatorios, permítelas desde el ícono del candado en la barra de direcciones.' : 'Permite avisos para que Kipa te recuerde tus remedios y alertas aunque estés en otra pestaña.'}</span>
+              <strong>${Notification.permission === 'denied' ? '⚠️ Notificaciones bloqueadas' : '🔔 Activa las notificaciones'}</strong><br/>
+              <span class="muted">${Notification.permission === 'denied' ? 'Permítelas desde el candado en la barra de direcciones.' : 'Recibe recordatorios de remedios aunque estés en otra pestaña.'}</span>
             </div>
-            ${Notification.permission !== 'denied' ? `<button class="btn btn-primary btn-sm" onclick="reqNotifPermission()">Permitir notificaciones</button>` : ''}
+            ${Notification.permission !== 'denied' ? `<button class="btn btn-primary btn-sm" onclick="reqNotifPermission()">Permitir</button>` : ''}
           </div>` : '';
 
         app.innerHTML = `
           <div class="hero">
-            <h2>Tu super-app ciudadana, privada y offline</h2>
-            <p>Seguridad, salud, trámites, deportes, ofertas, motivación y Kipa IA con clima en vivo en un solo lugar.</p>
-            <div class="hero-pills">
-              <span class="pill">🔒 100% local</span>
-              <span class="pill">🌦 Clima en vivo</span>
-              <span class="pill">🏀 Deportes & Ofertas</span>
-              <span class="pill">✨ Kipa IA</span>
+            <div>
+              <h2>Tu super-app ciudadana y privada</h2>
+              <p>Seguridad, salud, trámites, deportes, ofertas y Kipa IA en un solo lugar.</p>
+            </div>
+            <div class="weather-chip">
+              <strong>${weatherState.temp}</strong>
+              <span style="font-size:0.8rem;">${weatherState.desc}</span><br/>
+              <select onchange="loadHomeWeather(this.value)">
+                ${Object.entries(CITIES).map(([k, v]) => `<option value="${k}" ${weatherState.city === k ? 'selected' : ''}>${v[2]}</option>`).join('')}
+              </select>
             </div>
           </div>
           ${notifBanner}
+          <input class="search-bar" placeholder="🔎 Buscar herramienta (estafa, remedios, presupuesto, NBA...)" value="${searchQuery}" oninput="searchQuery=this.value;render();" />
           <div class="tabs">${tabsHtml}</div>
           ${contentHtml}
         `;
@@ -497,17 +510,15 @@
 
       const tool = TOOLS.find(t => t.id === currentTool);
       app.innerHTML = `<div class="panel">
-        <div class="panel-hdr">
-          <h2><span>${tool.icon}</span> ${tool.title}</h2>
-          <button class="btn btn-sm" onclick="goHome()">← Volver</button>
-        </div>
+        <div class="panel-hdr"><h2><span>${tool.icon}</span> ${tool.title}</h2><button class="btn btn-sm" onclick="goHome()">← Volver</button></div>
         <div id="toolBody"></div>
       </div>`;
       renderToolBody(currentTool);
     }
 
-    function cardHtml(t) {
+    function cardHtml(t, isFav) {
       return `<div class="card" onclick="openTool('${t.id}')">
+        <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(event,'${t.id}')" title="Favorito">${isFav ? '⭐' : '☆'}</button>
         <div class="icon-box bg-${t.cat}">${t.icon}</div>
         <h3>${t.title}</h3>
         <p>${t.desc}</p>
@@ -516,435 +527,202 @@
 
     function renderToolBody(id) {
       const body = document.getElementById('toolBody');
-
       if (id === 'estafas') {
         body.innerHTML = `
-          <p class="muted">Pega el texto de un mensaje, correo o WhatsApp sospechoso:</p>
-          <textarea id="scamInput" placeholder="Ej: Su cuenta ha sido bloqueada, ingrese urgentemente a bit.ly/..."></textarea>
-          <button class="btn btn-primary mt" onclick="analyzeScam()">Analizar mensaje</button>
+          <p class="muted">Pega un mensaje, correo o WhatsApp sospechoso:</p>
+          <textarea id="scamInput" placeholder="Ej: Su cuenta ha sido bloqueada, ingrese a bit.ly/..."></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button class="btn btn-primary" onclick="analyzeScam()">Analizar mensaje</button>
+            <button class="btn" onclick="navigator.clipboard?.readText().then(t=>{document.getElementById('scamInput').value=t;analyzeScam();})">📋 Pegar y analizar</button>
+          </div>
           <div id="scamRes"></div>`;
       }
-
       if (id === 'emergencia') {
         const items = getDB('mochila', [
-          { t: 'Agua potable (2 litros por persona)', ok: false },
-          { t: 'Alimentos no perecibles', ok: false },
-          { t: 'Linterna y pilas de repuesto', ok: false },
-          { t: 'Botiquín y medicamentos personales', ok: false },
-          { t: 'Copia de cédula de identidad / efectivo', ok: false },
-          { t: 'Cargador portátil (powerbank)', ok: false }
+          { t: 'Agua potable (2 litros por persona)', ok: false }, { t: 'Alimentos no perecibles', ok: false },
+          { t: 'Linterna y pilas', ok: false }, { t: 'Botiquín y medicamentos', ok: false },
+          { t: 'Copia de cédula / efectivo', ok: false }, { t: 'Cargador portátil (powerbank)', ok: false }
         ]);
-        body.innerHTML = `
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-            <button class="btn btn-primary" onclick="openSOS(false)">🔦 Pantalla Linterna</button>
-            <button class="btn btn-danger" onclick="openSOS(true)">🚨 Modo SOS Parpadeante</button>
-          </div>
-          <h4>Checklist Mochila de Emergencia</h4>
-          ${items.map((it, i) => `
-            <div class="check-row">
-              <input type="checkbox" ${it.ok ? 'checked' : ''} onchange="toggleMochila(${i})" />
-              <span style="${it.ok ? 'text-decoration:line-through;color:var(--muted);' : ''}">${it.t}</span>
-            </div>`).join('')}`;
+        body.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button class="btn btn-primary" onclick="openSOS(false)">🔦 Linterna</button>
+          <button class="btn btn-danger" onclick="openSOS(true)">🚨 SOS</button></div>
+          <h4>Checklist Mochila</h4>${items.map((it, i) => `<div class="check-row"><input type="checkbox" ${it.ok ? 'checked' : ''} onchange="toggleMochila(${i})" /><span style="${it.ok ? 'text-decoration:line-through;color:var(--muted);' : ''}">${it.t}</span></div>`).join('')}`;
       }
-
       if (id === 'telefonos') {
-        const nums = [
-          ['SAMU (Ambulancia)', '131'], ['Bomberos', '132'], ['Carabineros', '133'],
-          ['PDI (Emergencias)', '134'], ['Fono Familia', '149'], ['Violencia de Género', '1455'],
-          ['Salud Responde (24/7)', '6003607777'], ['Prevención del Suicidio', '*4141']
-        ];
-        body.innerHTML = `<p class="muted">Toca cualquier número para llamar directamente (Chile):</p>` +
-          nums.map(([n, t]) => `<a class="phone-btn" href="tel:${t}"><span>${n}</span><span class="num">${t}</span></a>`).join('');
+        const nums = [['SAMU', '131'], ['Bomberos', '132'], ['Carabineros', '133'], ['PDI', '134'], ['Fono Familia', '149'], ['Violencia de Género', '1455'], ['Salud Responde', '6003607777'], ['Prevención Suicidio', '*4141']];
+        body.innerHTML = nums.map(([n, t]) => `<a class="phone-btn" href="tel:${t}"><span>${n}</span><span class="num">${t}</span></a>`).join('');
       }
-
       if (id === 'planfam') {
         const d = getDB('planfam', { encuentro: '', contacto: '', rol: '' });
-        body.innerHTML = `
-          <label>Punto de encuentro familiar (cercano)</label>
-          <input id="pfEnc" value="${d.encuentro}" placeholder="Ej: Plaza principal, esquina norte" />
-          <label>Contacto fuera de la ciudad</label>
-          <input id="pfCon" value="${d.contacto}" placeholder="Ej: Tía Carmen +56 9 ..." />
-          <label>Roles y notas importantes</label>
-          <textarea id="pfRol">${d.rol}</textarea>
-          <button class="btn btn-primary mt" onclick="savePlanFam()">Guardar plan</button>
-          <div id="pfMsg"></div>`;
+        body.innerHTML = `<label>Punto de encuentro</label><input id="pfEnc" value="${d.encuentro}" />
+          <label>Contacto fuera de la ciudad</label><input id="pfCon" value="${d.contacto}" />
+          <label>Roles y notas</label><textarea id="pfRol">${d.rol}</textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button class="btn btn-primary" onclick="savePlanFam()">Guardar plan</button>
+            <button class="btn btn-wa" onclick="sharePlanWA()">📲 Compartir por WhatsApp</button>
+          </div><div id="pfMsg"></div>`;
       }
-
       if (id === 'salud') {
         const d = getDB('salud', { nombre: '', sangre: '', alergias: '', meds: '', contacto: '' });
-        body.innerHTML = `
-          <div class="row">
-            <div><label>Nombre completo</label><input id="sNom" value="${d.nombre}" /></div>
-            <div><label>Grupo sanguíneo</label><input id="sSan" value="${d.sangre}" placeholder="Ej: O+" /></div>
-          </div>
-          <label>Alergias</label><input id="sAle" value="${d.alergias}" />
-          <label>Medicamentos o condiciones actuales</label><textarea id="sMed">${d.meds}</textarea>
+        body.innerHTML = `<div class="row"><div><label>Nombre</label><input id="sNom" value="${d.nombre}" /></div><div><label>Grupo sanguíneo</label><input id="sSan" value="${d.sangre}" /></div></div>
+          <label>Alergias</label><input id="sAle" value="${d.alergias}" /><label>Medicamentos</label><textarea id="sMed">${d.meds}</textarea>
           <label>Contacto de emergencia</label><input id="sCon" value="${d.contacto}" />
-          <button class="btn btn-primary mt" onclick="saveSalud()">Guardar Ficha</button>
-          <div id="sMsg"></div>`;
+          <button class="btn btn-primary mt" onclick="saveSalud()">Guardar Ficha</button><div id="sMsg"></div>`;
       }
-
       if (id === 'meds') {
-        const list = getDB('meds_list', []);
-        const today = new Date().toISOString().slice(0, 10);
-        const notifStatus = ('Notification' in window) ? Notification.permission : 'unsupported';
-        body.innerHTML = `
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <button class="btn btn-sm ${notifStatus === 'granted' ? 'btn-primary' : ''}" onclick="reqNotifPermission()">
-              ${notifStatus === 'granted' ? '🔔 Notificaciones activas' : '🔔 Activar notificaciones'}
-            </button>
-            <button class="btn btn-sm" onclick="testAlarmSound()">🔊 Probar sonido</button>
-          </div>
-          <div class="row">
-            <div><label>Medicamento y dosis</label><input id="mNom" placeholder="Ej: Losartán 50mg" /></div>
-            <div><label>Horario</label><input id="mHor" type="time" value="08:00" /></div>
-          </div>
-          <button class="btn btn-primary mt" onclick="addMed()">Agregar recordatorio</button>
-          <div class="mt">
-            ${list.length ? list.map((m, i) => `
-              <div class="list-item">
-                <div><strong>${m.nom}</strong> <span class="muted">• ⏰ ${m.hor}</span><br/><span class="muted">${m.taken === today ? '✅ Tomado hoy' : '⏳ Pendiente hoy'}</span></div>
-                <div style="display:flex; gap:6px;">
-                  <button class="btn btn-sm btn-primary" onclick="markMed(${i})">${m.taken === today ? 'Desmarcar' : 'Tomado'}</button>
-                  <button class="btn btn-sm" onclick="delMed(${i})">✕</button>
-                </div>
-              </div>`).join('') : '<p class="muted">Aún no hay medicamentos registrados.</p>'}
-          </div>`;
+        const list = getDB('meds_list', []), today = new Date().toISOString().slice(0, 10);
+        const st = ('Notification' in window) ? Notification.permission : 'unsupported';
+        body.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button class="btn btn-sm ${st === 'granted' ? 'btn-primary' : ''}" onclick="reqNotifPermission()">${st === 'granted' ? '🔔 Activas' : '🔔 Activar notificaciones'}</button>
+          <button class="btn btn-sm" onclick="testAlarmSound()">🔊 Probar sonido</button></div>
+          <div class="row"><div><label>Medicamento</label><input id="mNom" /></div><div><label>Horario</label><input id="mHor" type="time" value="08:00" /></div></div>
+          <button class="btn btn-primary mt" onclick="addMed()">Agregar</button>
+          <div class="mt">${list.map((m, i) => `<div class="list-item"><div><strong>${m.nom}</strong> • ⏰ ${m.hor}<br/><span class="muted">${m.taken === today ? '✅ Tomado hoy' : '⏳ Pendiente'}</span></div><div style="display:flex;gap:6px;"><button class="btn btn-sm btn-primary" onclick="markMed(${i})">${m.taken === today ? 'Desmarcar' : 'Tomado'}</button><button class="btn btn-sm" onclick="delMed(${i})">✕</button></div></div>`).join('') || '<p class="muted">Sin remedios aún.</p>'}</div>`;
       }
-
       if (id === 'signos') {
         const list = getDB('signos', []);
-        body.innerHTML = `
-          <div class="row">
-            <div><label>Presión arterial</label><input id="sgPre" placeholder="120/80" /></div>
-            <div><label>Pulso o nota</label><input id="sgNot" placeholder="Ej: 72 lpm" /></div>
-          </div>
-          <button class="btn btn-primary mt" onclick="addSigno()">Registrar medición</button>
-          <div class="mt">
-            ${list.length ? list.map((s, i) => `
-              <div class="list-item">
-                <div><strong>${s.pre || 'Síntoma'}</strong> — ${s.not}<br/><span class="muted">${s.fecha}</span></div>
-                <button class="btn btn-sm" onclick="delSigno(${i})">✕</button>
-              </div>`).join('') : '<p class="muted">Sin registros todavía.</p>'}
-          </div>`;
+        body.innerHTML = `<div class="row"><div><label>Presión</label><input id="sgPre" placeholder="120/80" /></div><div><label>Pulso o nota</label><input id="sgNot" /></div></div>
+          <button class="btn btn-primary mt" onclick="addSigno()">Registrar</button>
+          <div class="mt">${list.map((s, i) => `<div class="list-item"><div><strong>${s.pre || 'Síntoma'}</strong> — ${s.not}<br/><span class="muted">${s.fecha}</span></div><button class="btn btn-sm" onclick="delSigno(${i})">✕</button></div>`).join('') || '<p class="muted">Sin registros.</p>'}</div>`;
       }
-
       if (id === 'burocracia') {
-        body.innerHTML = `
-          <p class="muted">Pega una carta o notificación para extraer fechas, montos y plazos:</p>
-          <textarea id="burIn" placeholder="Pega aquí el texto formal..."></textarea>
-          <button class="btn btn-primary mt" onclick="analyzeBur()">Traducir en fácil</button>
-          <div id="burRes"></div>`;
+        body.innerHTML = `<textarea id="burIn" placeholder="Pega una carta o contrato..."></textarea><button class="btn btn-primary mt" onclick="analyzeBur()">Traducir en fácil</button><div id="burRes"></div>`;
       }
-
       if (id === 'comunitario') {
-        const movs = getDB('com_movs', []);
-        const saldo = movs.reduce((a, b) => a + (b.tipo === 'ing' ? Number(b.monto) : -Number(b.monto)), 0);
-        body.innerHTML = `
-          <h4>Acta rápida de reunión</h4>
-          <textarea id="comActa">${localStorage.getItem('kipa_com_acta') || ''}</textarea>
-          <button class="btn btn-primary mt" onclick="saveActa()">Guardar acta</button>
-          <hr style="margin:18px 0; border:none; border-top:1px solid var(--border);" />
-          <h4>Caja chica (Saldo: $${saldo.toLocaleString('es-CL')})</h4>
-          <div class="row">
-            <div><label>Concepto</label><input id="cmCon" /></div>
-            <div><label>Monto ($)</label><input id="cmMon" type="number" /></div>
-          </div>
-          <div style="display:flex; gap:8px; margin-top:10px;">
-            <button class="btn btn-primary" onclick="addMov('ing')">+ Ingreso</button>
-            <button class="btn btn-danger" onclick="addMov('egr')">- Gasto</button>
-          </div>
-          <div class="mt">
-            ${movs.map((m, i) => `
-              <div class="list-item">
-                <span>${m.tipo === 'ing' ? '🟢' : '🔴'} <strong>${m.con}</strong> ($${Number(m.monto).toLocaleString('es-CL')})</span>
-                <button class="btn btn-sm" onclick="delMov(${i})">✕</button>
-              </div>`).join('')}
-          </div>`;
+        const movs = getDB('com_movs', []), saldo = movs.reduce((a, b) => a + (b.tipo === 'ing' ? Number(b.monto) : -Number(b.monto)), 0);
+        body.innerHTML = `<h4>Acta rápida</h4><textarea id="comActa">${localStorage.getItem('kipa_com_acta') || ''}</textarea><button class="btn btn-primary mt" onclick="saveActa()">Guardar acta</button>
+          <hr style="margin:16px 0;border:none;border-top:1px solid var(--border);" /><h4>Caja chica (Saldo: $${saldo.toLocaleString('es-CL')})</h4>
+          <div class="row"><div><label>Concepto</label><input id="cmCon" /></div><div><label>Monto</label><input id="cmMon" type="number" /></div></div>
+          <div style="display:flex;gap:8px;margin-top:10px;"><button class="btn btn-primary" onclick="addMov('ing')">+ Ingreso</button><button class="btn btn-danger" onclick="addMov('egr')">- Gasto</button></div>
+          <div class="mt">${movs.map((m, i) => `<div class="list-item"><span>${m.tipo === 'ing' ? '🟢' : '🔴'} <strong>${m.con}</strong> ($${Number(m.monto).toLocaleString('es-CL')})</span><button class="btn btn-sm" onclick="delMov(${i})">✕</button></div>`).join('')}</div>`;
       }
-
       if (id === 'checktramites') {
-        const trams = getDB('tramites_chk', [
-          { cat: 'Renovar Cédula', t: 'Agendar hora en Registro Civil', ok: false },
-          { cat: 'Renovar Cédula', t: 'Llevar cédula anterior (o comprobante)', ok: false },
-          { cat: 'Licencia Clase B', t: 'Certificado de estudios / residencia', ok: false },
-          { cat: 'Licencia Clase B', t: 'Hora en Dirección de Tránsito municipal', ok: false },
-          { cat: 'Licencia Clase B', t: 'Preparar examen teórico y práctico', ok: false }
+        const tr = getDB('tramites_chk', [
+          { cat: 'Cédula', t: 'Agendar hora en Registro Civil', ok: false }, { cat: 'Cédula', t: 'Llevar cédula anterior', ok: false },
+          { cat: 'Licencia B', t: 'Certificado de estudios/residencia', ok: false }, { cat: 'Licencia B', t: 'Hora Dirección de Tránsito', ok: false }
         ]);
-        body.innerHTML = trams.map((it, i) => `
-          <div class="check-row">
-            <input type="checkbox" ${it.ok ? 'checked' : ''} onchange="toggleTram(${i})" />
-            <span><span class="badge">${it.cat}</span> ${it.t}</span>
-          </div>`).join('');
+        body.innerHTML = tr.map((it, i) => `<div class="check-row"><input type="checkbox" ${it.ok ? 'checked' : ''} onchange="toggleTram(${i})" /><span><span class="badge">${it.cat}</span> ${it.t}</span></div>`).join('');
       }
-
       if (id === 'directorio') {
-        const list = getDB('dir', []);
-        body.innerHTML = `
-          <div class="row">
-            <div><label>Nombre / Lugar</label><input id="dNom" /></div>
-            <div><label>Teléfono</label><input id="dTel" /></div>
-          </div>
-          <button class="btn btn-primary mt" onclick="addDir()">Guardar contacto</button>
-          <div class="mt">
-            ${list.length ? list.map((d, i) => `
-              <div class="list-item">
-                <a href="tel:${d.tel}" style="color:var(--text);text-decoration:none;"><strong>${d.nom}</strong><br/><span class="muted">${d.tel}</span></a>
-                <button class="btn btn-sm" onclick="delDir(${i})">✕</button>
-              </div>`).join('') : '<p class="muted">Sin contactos guardados.</p>'}
-          </div>`;
+        const l = getDB('dir', []);
+        body.innerHTML = `<div class="row"><div><label>Nombre</label><input id="dNom" /></div><div><label>Teléfono</label><input id="dTel" /></div></div>
+          <button class="btn btn-primary mt" onclick="addDir()">Guardar</button>
+          <div class="mt">${l.map((d, i) => `<div class="list-item"><a href="tel:${d.tel}" style="color:var(--text);text-decoration:none;"><strong>${d.nom}</strong><br/><span class="muted">${d.tel}</span></a><button class="btn btn-sm" onclick="delDir(${i})">✕</button></div>`).join('')}</div>`;
       }
-
       if (id === 'notas') {
-        body.innerHTML = `
-          <p class="muted">Se guarda automáticamente solo en este dispositivo:</p>
-          <textarea id="noteArea" style="min-height:220px;" oninput="localStorage.setItem('kipa_notas', this.value)">${localStorage.getItem('kipa_notas') || ''}</textarea>`;
+        body.innerHTML = `<textarea style="min-height:220px;" oninput="localStorage.setItem('kipa_notas',this.value)">${localStorage.getItem('kipa_notas') || ''}</textarea>`;
       }
-
       if (id === 'presupuesto') {
-        const p = getDB('pres', { ing: 0, fij: 0, com: 0, var: 0 });
-        const totalFijos = Number(p.fij) + Number(p.com);
-        const disp = Number(p.ing) - totalFijos - Number(p.var);
-        body.innerHTML = `
-          <label>Ingresos mensuales ($)</label><input id="pIng" type="number" value="${p.ing}" />
-          <div class="row">
-            <div><label>Gastos fijos: arriendo y cuentas ($)</label><input id="pFij" type="number" value="${p.fij}" /></div>
-            <div><label>Gasto fijo: comida / supermercado ($)</label><input id="pCom" type="number" value="${p.com}" /></div>
-          </div>
-          <label>Gastos variables: salidas, gustos, imprevistos ($)</label><input id="pVar" type="number" value="${p.var}" />
-          <button class="btn btn-primary mt" onclick="calcPres()">Calcular disponible</button>
-          <div class="alert ${disp >= 0 ? 'alert-ok' : 'alert-danger'}">
-            <strong>Total gastos fijos (incluye comida):</strong> $${totalFijos.toLocaleString('es-CL')}<br/>
-            <strong>Saldo disponible:</strong> $${disp.toLocaleString('es-CL')}
-          </div>`;
+        const p = getDB('pres', { ing: 0, fij: 0, com: 0, var: 0 }), tf = Number(p.fij) + Number(p.com), disp = Number(p.ing) - tf - Number(p.var);
+        body.innerHTML = `<label>Ingresos mensuales ($)</label><input id="pIng" type="number" value="${p.ing}" />
+          <div class="row"><div><label>Gastos fijos: arriendo y cuentas</label><input id="pFij" type="number" value="${p.fij}" /></div><div><label>Gasto fijo: comida / supermercado</label><input id="pCom" type="number" value="${p.com}" /></div></div>
+          <label>Gastos variables</label><input id="pVar" type="number" value="${p.var}" />
+          <button class="btn btn-primary mt" onclick="calcPres()">Calcular</button>
+          <div class="alert ${disp >= 0 ? 'alert-ok' : 'alert-danger'}"><strong>Total fijos (incluye comida):</strong> $${tf.toLocaleString('es-CL')}<br/><strong>Disponible:</strong> $${disp.toLocaleString('es-CL')}</div>`;
       }
-
       if (id === 'deportes') {
         const notes = getDB('dep_notes', []);
-        body.innerHTML = `
-          <p class="muted">Accesos rápidos a resultados, tablas y calendarios en vivo:</p>
-          <a class="phone-btn" href="https://www.espn.cl/basquetbol/nba/resultados" target="_blank" rel="noopener"><span>🏀 NBA — Resultados y Posiciones</span><span class="num">Abrir ↗</span></a>
-          <a class="phone-btn" href="https://www.espn.cl/futbol/liga/_/nombre/chi.1" target="_blank" rel="noopener"><span>⚽ Fútbol Chileno — Tabla y Partidos</span><span class="num">Abrir ↗</span></a>
-          <a class="phone-btn" href="https://www.espn.cl/futbol/liga/_/nombre/eng.1" target="_blank" rel="noopener"><span>🏴 Premier League — Resultados</span><span class="num">Abrir ↗</span></a>
-          <a class="phone-btn" href="https://www.espn.cl/futbol/liga/_/nombre/uefa.champions" target="_blank" rel="noopener"><span>🏆 UEFA Champions League</span><span class="num">Abrir ↗</span></a>
-          <hr style="margin:18px 0; border:none; border-top:1px solid var(--border);" />
-          <h4>Mis partidos / recordatorios deportivos</h4>
-          <div class="row">
-            <div><label>Partido o evento</label><input id="dpEvt" placeholder="Ej: Pistons vs Celtics" /></div>
-            <div><label>Fecha / Hora</label><input id="dpHor" placeholder="Ej: Hoy 21:00" /></div>
-          </div>
-          <button class="btn btn-primary mt" onclick="addDepNote()">Anotar partido</button>
-          <div class="mt">
-            ${notes.map((n, i) => `
-              <div class="list-item">
-                <span><strong>${n.evt}</strong> <span class="muted">• ${n.hor}</span></span>
-                <button class="btn btn-sm" onclick="delDepNote(${i})">✕</button>
-              </div>`).join('')}
-          </div>`;
+        body.innerHTML = `<a class="phone-btn" href="https://www.espn.cl/basquetbol/nba/resultados" target="_blank"><span>🏀 NBA</span><span class="num">Abrir ↗</span></a>
+          <a class="phone-btn" href="https://www.espn.cl/futbol/liga/_/nombre/chi.1" target="_blank"><span>⚽ Fútbol Chileno</span><span class="num">Abrir ↗</span></a>
+          <a class="phone-btn" href="https://www.espn.cl/futbol/liga/_/nombre/eng.1" target="_blank"><span>🏴 Premier League</span><span class="num">Abrir ↗</span></a>
+          <a class="phone-btn" href="https://www.espn.cl/futbol/liga/_/nombre/uefa.champions" target="_blank"><span>🏆 Champions League</span><span class="num">Abrir ↗</span></a>
+          <h4 class="mt">Mis partidos</h4><div class="row"><div><input id="dpEvt" placeholder="Partido" /></div><div><input id="dpHor" placeholder="Hora" /></div></div>
+          <button class="btn btn-primary mt" onclick="addDepNote()">Anotar</button>
+          <div class="mt">${notes.map((n, i) => `<div class="list-item"><span><strong>${n.evt}</strong> • ${n.hor}</span><button class="btn btn-sm" onclick="delDepNote(${i})">✕</button></div>`).join('')}</div>`;
       }
-
       if (id === 'motivacion') {
-        const favs = getDB('fav_quotes', []);
-        const cur = QUOTES[quoteIdx];
-        body.innerHTML = `
-          <div class="quote-box">“${cur}”</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="nextQuote()">🔄 Otra frase</button>
+        const favs = getDB('fav_quotes', []), cur = QUOTES[quoteIdx];
+        body.innerHTML = `<div class="quote-box">“${cur}”</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="nextQuote()">🔄 Otra</button>
             <button class="btn" onclick="copyQuote()">📋 Copiar</button>
-            <button class="btn" onclick="saveFavQuote()">⭐ Guardar en favoritas</button>
+            <button class="btn btn-wa" onclick="shareWA('${cur.replace(/'/g, '')} — vía Kipa')">📲 WhatsApp</button>
+            <button class="btn" onclick="saveFavQuote()">⭐ Guardar</button>
           </div>
-          <h4 class="mt">Mis frases favoritas</h4>
-          ${favs.length ? favs.map((f, i) => `
-            <div class="list-item">
-              <span>“${f}”</span>
-              <button class="btn btn-sm" onclick="delFavQuote(${i})">✕</button>
-            </div>`).join('') : '<p class="muted mt">Aún no guardas frases favoritas.</p>'}`;
+          <h4 class="mt">Favoritas</h4>${favs.map((f, i) => `<div class="list-item"><span>“${f}”</span><button class="btn btn-sm" onclick="delFavQuote(${i})">✕</button></div>`).join('')}`;
       }
-
       if (id === 'ofertas') {
         const wish = getDB('ofertas_wish', []);
-        const stores = [
-          ['Falabella — Ofertas', 'https://www.falabella.com/falabella-cl/collection/ofertas'],
-          ['Paris — Liquidación', 'https://www.paris.cl/ofertas/'],
-          ['Ripley — Oportunidades', 'https://simple.ripley.cl/ofertas'],
-          ['Líder — Precios Bajos', 'https://www.lider.cl/supermercado/'],
-          ['Mercado Libre — Ofertas', 'https://www.mercadolibre.cl/ofertas'],
-          ['Sodimac — Oportunidades', 'https://www.sodimac.cl/sodimac-cl/collection/ofertas']
-        ];
-        body.innerHTML = `
-          <p class="muted">Secciones oficiales de ofertas en grandes tiendas (Chile):</p>
-          ${stores.map(([n, u]) => `<a class="phone-btn" href="${u}" target="_blank" rel="noopener"><span>🏷️ ${n}</span><span class="num">Ver ↗</span></a>`).join('')}
-          <hr style="margin:18px 0; border:none; border-top:1px solid var(--border);" />
-          <h4>Mi lista para comparar precios</h4>
-          <div class="row">
-            <div><label>Producto</label><input id="ofProd" placeholder="Ej: Zapatillas" /></div>
-            <div><label>Precio visto ($)</label><input id="ofPre" type="number" placeholder="39990" /></div>
-          </div>
-          <button class="btn btn-primary mt" onclick="addWish()">Guardar en mi lista</button>
-          <div class="mt">
-            ${wish.map((w, i) => `
-              <div class="list-item">
-                <span><strong>${w.prod}</strong> — $${Number(w.pre).toLocaleString('es-CL')}</span>
-                <button class="btn btn-sm" onclick="delWish(${i})">✕</button>
-              </div>`).join('')}
-          </div>`;
+        const stores = [['Falabella', 'https://www.falabella.com/falabella-cl/collection/ofertas'], ['Paris', 'https://www.paris.cl/ofertas/'], ['Ripley', 'https://simple.ripley.cl/ofertas'], ['Líder', 'https://www.lider.cl/supermercado/'], ['Mercado Libre', 'https://www.mercadolibre.cl/ofertas'], ['Sodimac', 'https://www.sodimac.cl/sodimac-cl/collection/ofertas']];
+        body.innerHTML = stores.map(([n, u]) => `<a class="phone-btn" href="${u}" target="_blank"><span>🏷️ ${n} — Ofertas</span><span class="num">Ver ↗</span></a>`).join('') +
+          `<h4 class="mt">Comparador local</h4><div class="row"><div><input id="ofProd" placeholder="Producto" /></div><div><input id="ofPre" type="number" placeholder="Precio ($)" /></div></div>
+          <button class="btn btn-primary mt" onclick="addWish()">Guardar</button>
+          <div class="mt">${wish.map((w, i) => `<div class="list-item"><span><strong>${w.prod}</strong> — $${Number(w.pre).toLocaleString('es-CL')}</span><button class="btn btn-sm" onclick="delWish(${i})">✕</button></div>`).join('')}</div>`;
       }
     }
 
-    // Funciones de módulos
+    // Funciones auxiliares
     function analyzeScam() {
-      const txt = (document.getElementById('scamInput').value || '').toLowerCase();
-      if (!txt.trim()) return;
+      const txt = (document.getElementById('scamInput').value || '').toLowerCase(); if (!txt.trim()) return;
       const flags = [];
-      if (/urgente|bloquead|suspendid|último aviso|24 horas/.test(txt)) flags.push('Lenguaje de urgencia o amenaza.');
-      if (/bit\.ly|tinyurl|http|enlace|link|click|pinche/.test(txt)) flags.push('Contiene enlaces sospechosos o acortados.');
-      if (/clave|contraseña|pin|tarjeta|banco|rut|transfer|premio|ganaste/.test(txt)) flags.push('Solicita datos bancarios, claves o promete premios.');
+      if (/urgente|bloquead|suspendid|último aviso|24 horas/.test(txt)) flags.push('Urgencia o amenaza.');
+      if (/bit\.ly|tinyurl|http|enlace|link|click|pinche/.test(txt)) flags.push('Enlace sospechoso.');
+      if (/clave|contraseña|pin|tarjeta|banco|rut|transfer|premio|ganaste/.test(txt)) flags.push('Pide datos o promete premios.');
+      const waBtn = `<button class="btn btn-wa btn-sm mt" onclick="shareWA('⚠️ Ojo: revisé un mensaje en Kipa y podría ser estafa. No hagas clic ni entregues claves.')">📲 Alertar por WhatsApp</button>`;
       const res = document.getElementById('scamRes');
-      if (flags.length >= 2) res.innerHTML = `<div class="alert alert-danger"><strong>Riesgo alto de estafa</strong><ul>${flags.map(f => `<li>${f}</li>`).join('')}</ul></div>`;
-      else if (flags.length === 1) res.innerHTML = `<div class="alert alert-warn"><strong>Precaución:</strong> ${flags[0]}</div>`;
-      else res.innerHTML = `<div class="alert alert-ok"><strong>Sin alertas evidentes.</strong> Igual nunca compartas claves ni códigos.</div>`;
+      if (flags.length >= 2) res.innerHTML = `<div class="alert alert-danger"><strong>Riesgo alto de estafa</strong><ul>${flags.map(f => `<li>${f}</li>`).join('')}</ul>${waBtn}</div>`;
+      else if (flags.length === 1) res.innerHTML = `<div class="alert alert-warn"><strong>Precaución:</strong> ${flags[0]}<br/>${waBtn}</div>`;
+      else res.innerHTML = `<div class="alert alert-ok"><strong>Sin alertas evidentes.</strong> Igual nunca compartas claves.</div>`;
     }
-    function toggleMochila(i) { const items = getDB('mochila', []); if (!items.length) return; items[i].ok = !items[i].ok; setDB('mochila', items); renderToolBody('emergencia'); }
-    function openSOS(blink) {
-      const ov = document.getElementById('sosOverlay'); ov.classList.add('active');
-      if (blink) { ov.classList.add('sos-blink'); document.getElementById('sosText').textContent = 'SOS'; }
-      else { ov.classList.remove('sos-blink'); document.getElementById('sosText').textContent = 'LINTERNA'; }
-    }
+    function toggleMochila(i) { const a = getDB('mochila', []); if (!a.length) return; a[i].ok = !a[i].ok; setDB('mochila', a); renderToolBody('emergencia'); }
+    function openSOS(b) { const o = document.getElementById('sosOverlay'); o.classList.add('active'); if (b) { o.classList.add('sos-blink'); document.getElementById('sosText').textContent = 'SOS'; } else { o.classList.remove('sos-blink'); document.getElementById('sosText').textContent = 'LINTERNA'; } }
     function closeSOS() { document.getElementById('sosOverlay').classList.remove('active', 'sos-blink'); }
     function savePlanFam() { setDB('planfam', { encuentro: document.getElementById('pfEnc').value, contacto: document.getElementById('pfCon').value, rol: document.getElementById('pfRol').value }); document.getElementById('pfMsg').innerHTML = `<div class="alert alert-ok">Plan guardado.</div>`; }
+    function sharePlanWA() { const d = getDB('planfam', { encuentro: '', contacto: '', rol: '' }); shareWA(`🏠 Plan Familiar (Kipa)\n• Punto de encuentro: ${d.encuentro}\n• Contacto fuera: ${d.contacto}\n• Notas: ${d.rol}`); }
     function saveSalud() { setDB('salud', { nombre: document.getElementById('sNom').value, sangre: document.getElementById('sSan').value, alergias: document.getElementById('sAle').value, meds: document.getElementById('sMed').value, contacto: document.getElementById('sCon').value }); document.getElementById('sMsg').innerHTML = `<div class="alert alert-ok">Ficha guardada.</div>`; }
-    function addMed() { const nom = document.getElementById('mNom').value.trim(); const hor = document.getElementById('mHor').value; if (!nom) return; const l = getDB('meds_list', []); l.push({ nom, hor, taken: '' }); setDB('meds_list', l); renderToolBody('meds'); }
-    function markMed(i) { const today = new Date().toISOString().slice(0, 10); const l = getDB('meds_list', []); if (!l[i]) return; l[i].taken = l[i].taken === today ? '' : today; setDB('meds_list', l); if (currentTool === 'meds') renderToolBody('meds'); }
+    function addMed() { const n = document.getElementById('mNom').value.trim(), h = document.getElementById('mHor').value; if (!n) return; const l = getDB('meds_list', []); l.push({ nom: n, hor: h, taken: '' }); setDB('meds_list', l); renderToolBody('meds'); }
+    function markMed(i) { const t = new Date().toISOString().slice(0, 10), l = getDB('meds_list', []); if (!l[i]) return; l[i].taken = l[i].taken === t ? '' : t; setDB('meds_list', l); if (currentTool === 'meds') renderToolBody('meds'); }
     function delMed(i) { const l = getDB('meds_list', []); l.splice(i, 1); setDB('meds_list', l); renderToolBody('meds'); }
-    function addSigno() { const pre = document.getElementById('sgPre').value.trim(); const not = document.getElementById('sgNot').value.trim(); if (!pre && !not) return; const l = getDB('signos', []); l.unshift({ pre, not, fecha: new Date().toLocaleString('es-CL') }); setDB('signos', l); renderToolBody('signos'); }
+    function addSigno() { const p = document.getElementById('sgPre').value.trim(), n = document.getElementById('sgNot').value.trim(); if (!p && !n) return; const l = getDB('signos', []); l.unshift({ pre: p, not: n, fecha: new Date().toLocaleString('es-CL') }); setDB('signos', l); renderToolBody('signos'); }
     function delSigno(i) { const l = getDB('signos', []); l.splice(i, 1); setDB('signos', l); renderToolBody('signos'); }
-    function analyzeBur() {
-      const t = document.getElementById('burIn').value || ''; if (!t.trim()) return;
-      const fechas = t.match(/\b\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}\b/g) || [];
-      const montos = t.match(/\$[\s]?[\d\.,]+/g) || [];
-      const plazos = t.match(/\b\d+\s*(días?|dias?|horas?|meses?)\b/gi) || [];
-      document.getElementById('burRes').innerHTML = `<div class="alert alert-ok">• <strong>Fechas:</strong> ${fechas.join(', ') || 'No detectadas'}<br/>• <strong>Montos:</strong> ${montos.join(', ') || 'No detectados'}<br/>• <strong>Plazos:</strong> ${plazos.join(', ') || 'No detectados'}</div>`;
-    }
+    function analyzeBur() { const t = document.getElementById('burIn').value || ''; if (!t.trim()) return; const f = t.match(/\b\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}\b/g) || [], m = t.match(/\$[\s]?[\d\.,]+/g) || [], p = t.match(/\b\d+\s*(días?|dias?|horas?|meses?)\b/gi) || []; document.getElementById('burRes').innerHTML = `<div class="alert alert-ok">• <strong>Fechas:</strong> ${f.join(', ') || 'No'}<br/>• <strong>Montos:</strong> ${m.join(', ') || 'No'}<br/>• <strong>Plazos:</strong> ${p.join(', ') || 'No'}</div>`; }
     function saveActa() { localStorage.setItem('kipa_com_acta', document.getElementById('comActa').value); alert('Acta guardada.'); }
-    function addMov(tipo) { const con = document.getElementById('cmCon').value.trim(); const monto = Number(document.getElementById('cmMon').value); if (!con || !monto) return; const m = getDB('com_movs', []); m.unshift({ tipo, con, monto }); setDB('com_movs', m); renderToolBody('comunitario'); }
-    function delMov(i) { const m = getDB('com_movs', []); m.splice(i, 1); setDB('com_movs', m); renderToolBody('comunitario'); }
-    function toggleTram(i) { const tr = getDB('tramites_chk', []); if (!tr.length) return; tr[i].ok = !tr[i].ok; setDB('tramites_chk', tr); renderToolBody('checktramites'); }
-    function addDir() { const nom = document.getElementById('dNom').value.trim(); const tel = document.getElementById('dTel').value.trim(); if (!nom || !tel) return; const l = getDB('dir', []); l.push({ nom, tel }); setDB('dir', l); renderToolBody('directorio'); }
-    function delDir(i) { const l = getDB('dir', []); l.splice(i, 1); setDB('dir', l); renderToolBody('directorio'); }
+    function addMov(t) { const c = document.getElementById('cmCon').value.trim(), m = Number(document.getElementById('cmMon').value); if (!c || !m) return; const a = getDB('com_movs', []); a.unshift({ tipo: t, con: c, monto: m }); setDB('com_movs', a); renderToolBody('comunitario'); }
+    function delMov(i) { const a = getDB('com_movs', []); a.splice(i, 1); setDB('com_movs', a); renderToolBody('comunitario'); }
+    function toggleTram(i) { const a = getDB('tramites_chk', []); if (!a.length) return; a[i].ok = !a[i].ok; setDB('tramites_chk', a); renderToolBody('checktramites'); }
+    function addDir() { const n = document.getElementById('dNom').value.trim(), t = document.getElementById('dTel').value.trim(); if (!n || !t) return; const a = getDB('dir', []); a.push({ nom: n, tel: t }); setDB('dir', a); renderToolBody('directorio'); }
+    function delDir(i) { const a = getDB('dir', []); a.splice(i, 1); setDB('dir', a); renderToolBody('directorio'); }
     function calcPres() { setDB('pres', { ing: Number(document.getElementById('pIng').value) || 0, fij: Number(document.getElementById('pFij').value) || 0, com: Number(document.getElementById('pCom').value) || 0, var: Number(document.getElementById('pVar').value) || 0 }); renderToolBody('presupuesto'); }
-    function addDepNote() { const evt = document.getElementById('dpEvt').value.trim(); const hor = document.getElementById('dpHor').value.trim(); if (!evt) return; const l = getDB('dep_notes', []); l.unshift({ evt, hor }); setDB('dep_notes', l); renderToolBody('deportes'); }
-    function delDepNote(i) { const l = getDB('dep_notes', []); l.splice(i, 1); setDB('dep_notes', l); renderToolBody('deportes'); }
+    function addDepNote() { const e = document.getElementById('dpEvt').value.trim(), h = document.getElementById('dpHor').value.trim(); if (!e) return; const a = getDB('dep_notes', []); a.unshift({ evt: e, hor: h }); setDB('dep_notes', a); renderToolBody('deportes'); }
+    function delDepNote(i) { const a = getDB('dep_notes', []); a.splice(i, 1); setDB('dep_notes', a); renderToolBody('deportes'); }
     function nextQuote() { quoteIdx = (quoteIdx + 1) % QUOTES.length; renderToolBody('motivacion'); }
-    function copyQuote() { navigator.clipboard?.writeText(QUOTES[quoteIdx]); alert('Frase copiada.'); }
-    function saveFavQuote() { const f = getDB('fav_quotes', []); const cur = QUOTES[quoteIdx]; if (!f.includes(cur)) { f.unshift(cur); setDB('fav_quotes', f); } renderToolBody('motivacion'); }
+    function copyQuote() { navigator.clipboard?.writeText(QUOTES[quoteIdx]); alert('Copiada.'); }
+    function saveFavQuote() { const f = getDB('fav_quotes', []), c = QUOTES[quoteIdx]; if (!f.includes(c)) { f.unshift(c); setDB('fav_quotes', f); } renderToolBody('motivacion'); }
     function delFavQuote(i) { const f = getDB('fav_quotes', []); f.splice(i, 1); setDB('fav_quotes', f); renderToolBody('motivacion'); }
-    function addWish() { const prod = document.getElementById('ofProd').value.trim(); const pre = Number(document.getElementById('ofPre').value); if (!prod || !pre) return; const w = getDB('ofertas_wish', []); w.unshift({ prod, pre }); setDB('ofertas_wish', w); renderToolBody('ofertas'); }
-    function delWish(i) { const w = getDB('ofertas_wish', []); w.splice(i, 1); setDB('ofertas_wish', w); renderToolBody('ofertas'); }
+    function addWish() { const p = document.getElementById('ofProd').value.trim(), pr = Number(document.getElementById('ofPre').value); if (!p || !pr) return; const a = getDB('ofertas_wish', []); a.unshift({ prod: p, pre: pr }); setDB('ofertas_wish', a); renderToolBody('ofertas'); }
+    function delWish(i) { const a = getDB('ofertas_wish', []); a.splice(i, 1); setDB('ofertas_wish', a); renderToolBody('ofertas'); }
 
-    // ====== KIPA IA CONVERSACIONAL + CLIMA EN VIVO (Open-Meteo) ======
+    // ====== KIPA IA ======
     let userName = localStorage.getItem('kipa_ai_name') || '';
-    let chatHistory = [
-      { role: 'ai', text: userName ? `¡Hola de nuevo, **${userName}**! ¿Cómo va tu día? Pregúntame por el clima, una frase motivacional, deportes, ofertas o cualquier duda.` : '¡Hola! Soy **Kipa IA**. Podemos conversar de lo que necesites: el **clima en vivo**, deportes, ofertas, motivación, estafas, salud o presupuesto. ¿Cómo te llamas o en qué te ayudo hoy?' }
-    ];
-
+    let chatHistory = [{ role: 'ai', text: userName ? `¡Hola de nuevo, **${userName}**! ¿En qué te ayudo hoy?` : '¡Hola! Soy **Kipa IA**. Pregúntame por el **clima en vivo**, motivación, deportes, ofertas, estafas o presupuesto.' }];
     function openAIModal() { document.getElementById('aiModal').classList.add('active'); renderChat(); }
     function renderChat() {
       const box = document.getElementById('chatBox');
-      box.innerHTML = chatHistory.map(m =>
-        `<div class="msg ${m.role === 'ai' ? 'msg-ai' : 'msg-user'}">${m.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>`
-      ).join('');
+      box.innerHTML = chatHistory.map(m => `<div class="msg ${m.role === 'ai' ? 'msg-ai' : 'msg-user'}">${m.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>`).join('');
       box.scrollTop = box.scrollHeight;
     }
-    function sendUserAI() {
-      const inp = document.getElementById('aiInput');
-      const txt = inp.value.trim();
-      if (!txt) return;
-      inp.value = '';
-      askAI(txt);
-    }
-
-    async function getWeatherText(city) {
-      const coords = {
-        santiago: [-33.4489, -70.6693, 'Santiago'],
-        valparaiso: [-33.0472, -71.6127, 'Valparaíso'],
-        concepcion: [-36.8201, -73.0444, 'Concepción'],
-        temuco: [-38.7359, -72.5904, 'Temuco'],
-        valdivia: [-39.8142, -73.2459, 'Valdivia'],
-        antofagasta: [-23.6509, -70.3975, 'Antofagasta'],
-        la_serena: [-29.9027, -71.2519, 'La Serena']
-      };
-      const c = coords[city] || coords.santiago;
-      try {
-        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c[0]}&longitude=${c[1]}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=auto`);
-        const data = await res.json();
-        const cur = data.current;
-        const code = cur.weather_code;
-        let desc = 'despejado';
-        if (code >= 1 && code <= 3) desc = 'parcialmente nublado';
-        else if (code >= 51 && code <= 67) desc = 'con lluvia';
-        else if (code >= 80) desc = 'con chubascos';
-        return `En **${c[2]}** ahora hay **${Math.round(cur.temperature_2m)}°C**, ${desc}, humedad del **${cur.relative_humidity_2m}%** y viento de **${Math.round(cur.wind_speed_10m)} km/h**. ¿Quieres que te avise si necesitas algo más para salir hoy?`;
-      } catch {
-        return 'No pude consultar el clima en este momento (puede que estés sin internet). Intenta de nuevo cuando tengas señal.';
-      }
-    }
-
+    function sendUserAI() { const i = document.getElementById('aiInput'), t = i.value.trim(); if (!t) return; i.value = ''; askAI(t); }
     async function askAI(q) {
-      chatHistory.push({ role: 'user', text: q });
-      renderChat();
+      chatHistory.push({ role: 'user', text: q }); renderChat();
       const l = q.toLowerCase();
-
-      const nameMatch = q.match(/(?:me llamo|soy)\s+([A-Za-zÁÉÍÓÚáéíóúÑñ]+)/i);
-      if (nameMatch) {
-        userName = nameMatch[1];
-        localStorage.setItem('kipa_ai_name', userName);
-        chatHistory.push({ role: 'ai', text: `¡Mucho gusto, **${userName}**! Ya lo recordaré. ¿Cómo estás hoy? Puedes preguntarme por el clima, deportes, ofertas, remedios o lo que necesites.` });
-        renderChat(); return;
-      }
-
+      const nm = q.match(/(?:me llamo|soy)\s+([A-Za-zÁÉÍÓÚáéíóúÑñ]+)/i);
+      if (nm) { userName = nm[1]; localStorage.setItem('kipa_ai_name', userName); chatHistory.push({ role: 'ai', text: `¡Mucho gusto, **${userName}**! Ya lo recordaré.` }); renderChat(); return; }
       if (/clima|tiempo|temperatura|llov|calor|frío|frio/.test(l)) {
-        chatHistory.push({ role: 'ai', text: 'Consultando el clima en vivo...' });
-        renderChat();
-        let city = 'santiago';
-        if (/valpo|valpara/.test(l)) city = 'valparaiso';
-        else if (/concep/.test(l)) city = 'concepcion';
-        else if (/temuco/.test(l)) city = 'temuco';
-        else if (/valdivia/.test(l)) city = 'valdivia';
-        else if (/antofa/.test(l)) city = 'antofagasta';
-        else if (/serena/.test(l)) city = 'la_serena';
-        const wText = await getWeatherText(city);
-        chatHistory[chatHistory.length - 1] = { role: 'ai', text: wText };
+        const cKey = /valpo|valpara/.test(l) ? 'valparaiso' : /concep/.test(l) ? 'concepcion' : /temuco/.test(l) ? 'temuco' : /valdivia/.test(l) ? 'valdivia' : /antofa/.test(l) ? 'antofagasta' : /serena/.test(l) ? 'la_serena' : weatherState.city;
+        await loadHomeWeather(cKey);
+        chatHistory.push({ role: 'ai', text: `En **${CITIES[cKey][2]}** hay **${weatherState.temp}** (${weatherState.desc}).` });
         renderChat(); return;
       }
-
-      let ans = `Te escucho${userName ? ', **' + userName + '**' : ''}. Puedo conversar contigo sobre el **clima en vivo**, **deportes** (NBA, fútbol), **ofertas** en tiendas, **frases motivacionales**, **estafas**, **emergencias**, **remedios** o **presupuesto**. ¿Por dónde partimos?`;
-
-      if (/motiva|ánimo|animo|frase|triste|cansad/.test(l)) {
-        const f = QUOTES[Math.floor(Math.random() * QUOTES.length)];
-        ans = `Aquí tienes una para ti${userName ? ', **' + userName + '**' : ''}: *“${f}”* 💪 ¿Te gustaría otra o prefieres ver la sección **Mensajes Motivacionales**?`;
-      } else if (/deporte|nba|fútbol|futbol|partido|champions|premier/.test(l)) {
-        ans = 'Para ver resultados y tablas al instante entra a la nueva **Zona de Deportes** (tiene accesos a **NBA**, **Fútbol Chileno**, **Premier League** y **Champions**). ¿A qué equipo sigues hoy?';
-      } else if (/oferta|descuento|tienda|falabella|paris|ripley|lider|mercado libre|comprar/.test(l)) {
-        ans = 'En **Ofertas Grandes Tiendas** tienes enlaces directos a las liquidaciones oficiales y una lista local para comparar precios y evitar falsos descuentos. ¿Buscas algo en especial?';
-      } else if (/estafa|fraude|link|sms|banco|clave|sospech/.test(l)) {
-        ans = 'Si dudas de un mensaje, **no hagas clic ni entregues claves**. Pega el texto en **Escudo Anti-Estafas** y te digo al tiro qué señales de peligro tiene.';
-      } else if (/emergencia|sismo|ambulancia|bombero|carabinero|131|132|133/.test(l)) {
-        ans = 'Emergencias en Chile: **131** SAMU, **132** Bomberos, **133** Carabineros, **1455** Violencia de Género. También puedes abrir **Kit de Emergencia Offline** para usar la linterna o SOS.';
-      } else if (/remedio|medicamento|pastilla|alarma|sonido/.test(l)) {
-        ans = 'En **Recordatorio de Remedios** puedes activar notificaciones y probar la alarma sonora. Recuerda dejar Kipa abierta o en segundo plano para que suene a tiempo.';
-      } else if (/presupuesto|plata|dinero|gasto|comida|sueldo/.test(l)) {
-        ans = 'En **Calculadora de Presupuesto** ya está la **comida como gasto fijo** junto con arriendo y cuentas. ¿Quieres ordenar tus números de este mes?';
-      } else if (/hola|buenas|hey|qué tal|que tal/.test(l)) {
-        ans = `¡Hola${userName ? ' **' + userName + '**' : ''}! Qué bueno saludarte. ¿Cómo te sientes hoy? Si quieres te digo cómo está el clima o revisamos tus pendientes.`;
-      } else if (/gracias|genial|bacán|bacan|buena/.test(l)) {
-        ans = `¡De nada${userName ? ', **' + userName + '**' : ''}! Aquí estoy cuando me necesites.`;
-      }
-
-      chatHistory.push({ role: 'ai', text: ans });
-      renderChat();
+      let ans = 'Puedo orientarte con **clima**, **deportes**, **ofertas**, **motivación**, **estafas**, **remedios** o **presupuesto**.';
+      if (/motiva|ánimo|animo|frase/.test(l)) ans = `*“${QUOTES[Math.floor(Math.random() * QUOTES.length)]}”* 💪`;
+      else if (/deporte|nba|fútbol|futbol/.test(l)) ans = 'Abre la **Zona de Deportes** para resultados en vivo de NBA, Fútbol Chileno y Champions.';
+      else if (/oferta|descuento|tienda/.test(l)) ans = 'En **Ofertas Grandes Tiendas** tienes accesos directos y un comparador local.';
+      else if (/estafa|fraude|link|sms/.test(l)) ans = 'Pega el texto en **Escudo Anti-Estafas** para revisar señales de peligro y alertar por WhatsApp.';
+      chatHistory.push({ role: 'ai', text: ans }); renderChat();
     }
 
     render();
+    loadHomeWeather(weatherState.city);
   </script>
 </body>
 </html>
