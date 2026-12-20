@@ -1,12 +1,18 @@
 <!DOCTYPE html>
 <html lang="es" class="light">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="google-site-verification" content="UXK0Jjh_TJfOnfonIPkFnNN_k7hMkzMzYf7jM8As82w" />
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kipa — Todo lo esencial, en tu dispositivo</title>
-  <meta name="description" content="Kipa: Todo lo esencial, en tu dispositivo. App gratuita, privada y offline con escudo anti-estafas, traductor de trámites, emergencia, actas y salud.">
-  <meta name="theme-color" content="#0F766E">
+  <title>Kipa – Todo lo esencial, en tu dispositivo</title>
+  <meta name="description" content="Kipa: Tu kit ciudadano gratuito, privado y offline con escudo anti-estafas, emergencias, ficha de salud, trámites y utilidades." />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kipa" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -16,12 +22,14 @@
       --border: #e2e8f0;
       --primary: #0f766e;
       --primary-hover: #0d9488;
+      --primary-soft: #ccfbf1;
       --accent: #f59e0b;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
       --warn-bg: #fffbeb;
       --ok: #16a34a;
       --ok-bg: #f0fdf4;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
     html.dark {
       --bg: #0f172a;
@@ -29,347 +37,662 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: #334155;
+      --primary-soft: #134e4a;
       --danger-bg: #450a0a;
       --warn-bg: #451a03;
       --ok-bg: #052e16;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; line-height: 1.5; }
     header {
+      position: sticky; top: 0; z-index: 40;
       background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 20;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px; }
-    .brand span { font-size: 0.75rem; color: var(--muted); display: block; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; line-height: 1.1; }
+    .brand span { font-size: 0.72rem; color: var(--muted); display: block; }
+    .hdr-actions { display: flex; gap: 8px; }
     .btn {
-      background: var(--primary); color: #fff; border: none; padding: 10px 16px;
-      border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: 0.15s;
     }
-    .btn:hover { background: var(--primary-hover); }
-    .btn-outline {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 0.85rem;
-    }
-    .btn-danger { background: var(--danger); }
-    main { max-width: 900px; margin: 0 auto; padding: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
-    .card {
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    main { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .hero {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; transition: transform 0.15s;
+      padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
     }
-    .module-card { cursor: pointer; }
-    .module-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .module-icon { font-size: 1.8rem; margin-bottom: 10px; }
-    .module-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .module-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
-    .hidden { display: none !important; }
-    textarea, input, select {
-      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px; font-size: 0.95rem; margin: 8px 0 12px;
+    .hero h2 { font-size: 1.35rem; margin-bottom: 4px; }
+    .hero p { color: var(--muted); font-size: 0.92rem; }
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px;
+      scrollbar-width: none;
     }
-    textarea { min-height: 110px; resize: vertical; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .alert { padding: 14px; border-radius: 12px; margin-top: 12px; border: 1px solid var(--border); }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      white-space: nowrap; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .cat-title { font-size: 0.9rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 16px 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.12s, border-color 0.12s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .card .icon { font-size: 1.55rem; margin-bottom: 8px; display: inline-block; }
+    .card h3 { font-size: 1rem; margin-bottom: 4px; }
+    .card p { font-size: 0.84rem; color: var(--muted); }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; box-shadow: var(--shadow); margin-top: 8px;
+    }
+    .panel-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+    .panel-hdr h2 { font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+    label { display: block; font-size: 0.83rem; font-weight: 600; margin: 10px 0 4px; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 0.92rem;
+    }
+    textarea { min-height: 95px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    .alert { padding: 12px 14px; border-radius: 12px; margin-top: 12px; font-size: 0.9rem; border: 1px solid var(--border); }
     .alert-danger { background: var(--danger-bg); border-color: var(--danger); }
     .alert-warn { background: var(--warn-bg); border-color: var(--accent); }
     .alert-ok { background: var(--ok-bg); border-color: var(--ok); }
     .list-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 0; border-bottom: 1px solid var(--border);
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      margin-top: 8px; background: var(--bg);
     }
-    .list-item:last-child { border-bottom: none; }
+    .phone-btn {
+      display: flex; align-items: center; justify-content: space-between; text-decoration: none;
+      color: var(--text); padding: 12px 14px; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--bg); margin-top: 8px; font-weight: 600;
+    }
+    .phone-btn span.num { background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.9rem; }
+    .check-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
     .sos-overlay {
-      position: fixed; inset: 0; background: #fff; color: #000; z-index: 100;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 20px; text-align: center;
+      position: fixed; inset: 0; z-index: 100; background: #fff; color: #000;
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
     }
-    .sos-blink { animation: blink 0.6s infinite; }
-    @keyframes blink { 0%, 100% { background: #fff; } 50% { background: #dc2626; color: #fff; } }
-    @media print {
-      header, .no-print { display: none !important; }
-      body { background: #fff; color: #000; }
-      .card { border: 2px solid #000; }
+    .sos-overlay.active { display: flex; }
+    .sos-blink { animation: blink 0.55s infinite; }
+    @keyframes blink { 0%, 49% { background: #dc2626; color: #fff; } 50%, 100% { background: #ffffff; color: #dc2626; } }
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
+    .modal-bg.active { display: flex; }
+    .modal {
+      background: var(--card); color: var(--text); border-radius: 16px; max-width: 420px; width: 100%;
+      padding: 20px; border: 1px solid var(--border);
+    }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    .mt { margin-top: 12px; }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); margin-bottom: 6px; }
   </style>
 </head>
 <body>
+  <header>
+    <div class="brand" onclick="goHome()">
+      <img src="icon.svg" alt="Kipa" />
+      <div>
+        <h1>Kipa</h1>
+        <span>Todo lo esencial, en tu dispositivo</span>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn btn-primary btn-sm" id="installBtn" onclick="openInstallModal()">Instalar App</button>
+      <button class="btn btn-sm" onclick="toggleTheme()" id="themeBtn">Tema</button>
+    </div>
+  </header>
 
-<header>
-  <div class="brand" onclick="showView('home')">
-    <svg width="38" height="38" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-      <rect width="512" height="512" rx="112" fill="#0F766E"/>
-      <path d="M168 128v256M344 128L200 256l144 128" stroke="#FFFFFF" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <circle cx="168" cy="256" r="34" fill="#F59E0B"/>
-    </svg>
-    <div>
-      <h1>Kipa</h1>
-      <span>Todo lo esencial, en tu dispositivo</span>
+  <main id="app"></main>
+
+  <div class="sos-overlay" id="sosOverlay">
+    <h1 id="sosText" style="font-size:2.4rem;">MODO LINTERNA</h1>
+    <button class="btn btn-danger" onclick="closeSOS()">Apagar y volver</button>
+  </div>
+
+  <div class="modal-bg" id="installModal" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="modal">
+      <h3 style="margin-bottom:8px;">Instalar Kipa en tu celular</h3>
+      <p class="muted" style="margin-bottom:12px;">Funciona 100% offline, sin anuncios y guardando tus datos solo en tu equipo.</p>
+      <div class="alert">
+        <strong>En iPhone / iPad (Safari):</strong><br/>
+        1. Toca el botón <strong>Compartir</strong> (cuadro con flecha arriba).<br/>
+        2. Elige <strong>"Agregar a inicio"</strong>.
+      </div>
+      <div class="alert">
+        <strong>En Android (Chrome / Brave):</strong><br/>
+        1. Toca el menú <strong>⋮</strong> arriba a la derecha.<br/>
+        2. Elige <strong>"Instalar app"</strong> o <strong>"Agregar a pantalla principal"</strong>.
+      </div>
+      <button class="btn btn-primary mt" style="width:100%;" onclick="document.getElementById('installModal').classList.remove('active')">Entendido</button>
     </div>
   </div>
-  <div class="row">
-    <button class="btn-outline no-print" onclick="toggleDark()">Tema</button>
-    <button class="btn-outline no-print" id="btnHome" onclick="showView('home')" style="display:none">Inicio</button>
-  </div>
-</header>
 
-<main>
-  <!-- INICIO -->
-  <section id="view-home">
-    <div class="card">
-      <h2>Tu kit ciudadano gratuito y privado</h2>
-      <p style="color:var(--muted); margin-top:6px; font-size:0.9rem">
-        100% local en tu dispositivo. Sin cuentas, sin anuncios y funciona sin internet.
-      </p>
-    </div>
-
-    <div class="grid">
-      <div class="card module-card" onclick="showView('scam')">
-        <div class="module-icon">🛡️</div>
-        <h3>Escudo Anti-Estafas</h3>
-        <p>Analiza mensajes sospechosos de WhatsApp, SMS o correo y detecta señales de peligro.</p>
-      </div>
-      <div class="card module-card" onclick="showView('buro')">
-        <div class="module-icon">📄</div>
-        <h3>Traductor de Burocracia</h3>
-        <p>Pega una carta o contrato y detecta fechas límite, montos y pasos a seguir en fácil.</p>
-      </div>
-      <div class="card module-card" onclick="showView('kit')">
-        <div class="module-icon">🎒</div>
-        <h3>Kit de Emergencia Offline</h3>
-        <p>Checklist de mochila, contactos clave y pantalla linterna / SOS.</p>
-      </div>
-      <div class="card module-card" onclick="showView('org')">
-        <div class="module-icon">🤝</div>
-        <h3>Organizador Comunitario</h3>
-        <p>Ordena actas de reunión y lleva el control de ingresos y gastos.</p>
-      </div>
-      <div class="card module-card" onclick="showView('health')">
-        <div class="module-icon">❤️</div>
-        <h3>Ficha de Salud</h3>
-        <p>Alergias, medicamentos y contactos de emergencia guardados solo en tu equipo.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 1. ESCUDO ANTI-ESTAFAS -->
-  <section id="view-scam" class="hidden">
-    <div class="card">
-      <h2>🛡️ Escudo Anti-Estafas</h2>
-      <p style="color:var(--muted); font-size:0.9rem">Pega el mensaje, correo o enlace sospechoso:</p>
-      <textarea id="scamInput" placeholder="Ej: Su cuenta bancaria será bloqueada en 24 horas, ingrese aquí..."></textarea>
-      <div class="row">
-        <button class="btn" onclick="analyzeScam()">Analizar mensaje</button>
-        <button class="btn-outline" onclick="document.getElementById('scamInput').value=''; document.getElementById('scamResult').innerHTML='';">Limpiar</button>
-      </div>
-      <div id="scamResult"></div>
-    </div>
-  </section>
-
-  <!-- 2. TRADUCTOR DE BUROCRACIA -->
-  <section id="view-buro" class="hidden">
-    <div class="card">
-      <h2>📄 Traductor de Burocracia ("En Fácil")</h2>
-      <p style="color:var(--muted); font-size:0.9rem">Pega el texto de una carta, aviso, contrato o receta:</p>
-      <textarea id="buroInput" placeholder="Pega aquí el documento completo..."></textarea>
-      <button class="btn" onclick="analyzeBuro()">Resumir en fácil</button>
-      <div id="buroResult"></div>
-    </div>
-  </section>
-
-  <!-- 3. KIT DE EMERGENCIA -->
-  <section id="view-kit" class="hidden">
-    <div class="card">
-      <h2>🎒 Kit de Emergencia Offline</h2>
-      <div class="row" style="margin:12px 0">
-        <button class="btn" onclick="openSOS(false)">Linterna Pantalla</button>
-        <button class="btn btn-danger" onclick="openSOS(true)">Señal SOS Parpadeante</button>
-      </div>
-      <h3 style="margin-top:16px">Checklist de mochila</h3>
-      <div class="row">
-        <input id="kitNewItem" placeholder="Agregar ítem (ej: Agua 2L, Pilas...)" style="flex:1">
-        <button class="btn" onclick="addKitItem()">Agregar</button>
-      </div>
-      <div id="kitList"></div>
-    </div>
-  </section>
-
-  <!-- 4. ORGANIZADOR COMUNITARIO -->
-  <section id="view-org" class="hidden">
-    <div class="card">
-      <h2>🤝 Organizador Comunitario</h2>
-      <h3>Control de Fondos (Ingresos / Gastos)</h3>
-      <div class="row">
-        <input id="fundDesc" placeholder="Concepto (ej: Cuota vecinos)" style="flex:2">
-        <input id="fundAmount" type="number" placeholder="Monto" style="flex:1">
-        <select id="fundType" style="flex:1">
-          <option value="in">Ingreso (+)</option>
-          <option value="out">Gasto (-)</option>
-        </select>
-        <button class="btn" onclick="addFund()">Guardar</button>
-      </div>
-      <div id="fundSummary" class="alert alert-ok" style="font-weight:700">Balance: $0</div>
-      <div id="fundList" style="margin-top:10px"></div>
-    </div>
-  </section>
-
-  <!-- 5. FICHA DE SALUD -->
-  <section id="view-health" class="hidden">
-    <div class="card">
-      <h2>❤️ Ficha de Salud y Cuidados</h2>
-      <p style="color:var(--muted); font-size:0.85rem; margin-bottom:10px">
-        Se guarda automáticamente solo en este dispositivo.
-      </p>
-      <label>Nombre completo</label>
-      <input id="hName" placeholder="Nombre y apellido">
-      <label>Grupo sanguíneo</label>
-      <input id="hBlood" placeholder="Ej: O+, A-, No sabe">
-      <label>Alergias</label>
-      <textarea id="hAllergies" style="min-height:70px" placeholder="Medicamentos, alimentos, etc."></textarea>
-      <label>Medicamentos y horarios</label>
-      <textarea id="hMeds" style="min-height:70px" placeholder="Nombre, dosis y horario"></textarea>
-      <label>Contacto de emergencia (Nombre y teléfono)</label>
-      <input id="hContact" placeholder="Ej: María Pérez - +56 9 ...">
-      <div class="row no-print">
-        <button class="btn" onclick="saveHealth()">Guardar ficha</button>
-        <button class="btn-outline" onclick="window.print()">Imprimir / Guardar PDF</button>
-      </div>
-      <div id="healthSaved" style="margin-top:10px; font-size:0.85rem; color:var(--ok)"></div>
-    </div>
-  </section>
-</main>
-
-<div id="sosOverlay" class="sos-overlay hidden" onclick="closeSOS()">
-  <h1 style="font-size:3rem">SOS</h1>
-  <p style="margin-top:12px">Toca en cualquier parte de la pantalla para cerrar</p>
-</div>
-
-<script>
-  function showView(name) {
-    document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
-    document.getElementById('view-' + name).classList.remove('hidden');
-    document.getElementById('btnHome').style.display = name === 'home' ? 'none' : 'inline-block';
-  }
-  function toggleDark() {
-    document.documentElement.classList.toggle('dark');
-    localStorage.setItem('kipa_dark', document.documentElement.classList.contains('dark') ? '1' : '0');
-  }
-  if (localStorage.getItem('kipa_dark') === '1') document.documentElement.classList.add('dark');
-
-  // ESCUDO ANTI-ESTAFAS
-  function analyzeScam() {
-    const txt = document.getElementById('scamInput').value.toLowerCase();
-    if (!txt.trim()) return;
-    const flags = [];
-    if (/urgente|inmediato|24 horas|bloquead|suspendid/.test(txt)) flags.push('Usa presión o urgencia falsa para que actúes rápido.');
-    if (/http|www\.|bit\.ly|\.xyz|\.top|click aqu[ií]|ingrese aqu[ií]/.test(txt)) flags.push('Contiene un enlace o invitación a hacer clic en un sitio externo.');
-    if (/clave|contraseñ|pin|codigo|código|rut|tarjeta|transfer/.test(txt)) flags.push('Pide datos sensibles, claves o transferencias de dinero.');
-    if (/premio|ganaste|bono|herencia|regalo|sorteo/.test(txt)) flags.push('Promete premios o dinero inesperado.');
-    const box = document.getElementById('scamResult');
-    if (flags.length >= 2) {
-      box.innerHTML = `<div class="alert alert-danger"><strong>⚠️ Riesgo alto de estafa</strong><ul>${flags.map(f=>`<li>${f}</li>`).join('')}</ul><p style="margin-top:8px"><strong>Consejo:</strong> No hagas clic ni respondas. Verifica por canales oficiales.</p></div>`;
-    } else if (flags.length === 1) {
-      box.innerHTML = `<div class="alert alert-warn"><strong>⚡ Precaución</strong><p>${flags[0]}</p></div>`;
-    } else {
-      box.innerHTML = `<div class="alert alert-ok"><strong>✅ No se detectaron señales obvias</strong><p>Igual recuerda nunca compartir claves ni códigos por mensaje.</p></div>`;
+  <script>
+    // Registro Service Worker para uso Offline
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
     }
-  }
 
-  // TRADUCTOR DE BUROCRACIA
-  function analyzeBuro() {
-    const txt = document.getElementById('buroInput').value;
-    if (!txt.trim()) return;
-    const dates = txt.match(/\b\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}\b/g) || [];
-    const money = txt.match(/\$\s?[\d\.,]+/g) || [];
-    const steps = [];
-    if (/pagar|cancelar|transfer|cuota/.test(txt.toLowerCase())) steps.push('Revisar si corresponde un pago o regularización.');
-    if (/firmar|presentar|adjuntar|documento|certificado/.test(txt.toLowerCase())) steps.push('Reunir y presentar la documentación o firma solicitada.');
-    if (/plazo|vencimiento|antes del|fecha límite/.test(txt.toLowerCase())) steps.push('Anotar la fecha límite para evitar multas o atrasos.');
-    if (steps.length === 0) steps.push('Leer con calma y confirmar quién envía el documento.');
-    document.getElementById('buroResult').innerHTML = `
-      <div class="alert alert-ok">
-        <strong>Resumen rápido:</strong>
-        <p style="margin-top:6px"><strong>Fechas detectadas:</strong> ${dates.length ? [...new Set(dates)].join(', ') : 'Ninguna clara'}</p>
-        <p><strong>Montos detectados:</strong> ${money.length ? [...new Set(money)].join(', ') : 'Ninguno claro'}</p>
-        <p style="margin-top:6px"><strong>Qué hacer:</strong></p>
-        <ul style="margin-left:18px">${steps.map(s=>`<li>${s}</li>`).join('')}</ul>
-      </div>`;
-  }
-
-  // KIT DE EMERGENCIA
-  let kitItems = JSON.parse(localStorage.getItem('kipa_kit') || '[{"t":"Agua potable (2L por persona)","d":false},{"t":"Linterna y pilas","d":false},{"t":"Botiquín básico","d":false},{"t":"Copia de documentos","d":false}]');
-  function renderKit() {
-    localStorage.setItem('kipa_kit', JSON.stringify(kitItems));
-    document.getElementById('kitList').innerHTML = kitItems.map((it, i) => `
-      <div class="list-item">
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;${it.d?'text-decoration:line-through;color:var(--muted)':''}">
-          <input type="checkbox" style="width:auto;margin:0" ${it.d?'checked':''} onchange="kitItems[${i}].d=this.checked;renderKit()">
-          ${it.t}
-        </label>
-        <button class="btn-outline" onclick="kitItems.splice(${i},1);renderKit()">✕</button>
-      </div>`).join('');
-  }
-  function addKitItem() {
-    const v = document.getElementById('kitNewItem').value.trim();
-    if (!v) return;
-    kitItems.push({ t: v, d: false });
-    document.getElementById('kitNewItem').value = '';
-    renderKit();
-  }
-  function openSOS(blink) {
-    const ov = document.getElementById('sosOverlay');
-    ov.classList.remove('hidden');
-    ov.classList.toggle('sos-blink', blink);
-  }
-  function closeSOS() {
-    const ov = document.getElementById('sosOverlay');
-    ov.classList.add('hidden');
-    ov.classList.remove('sos-blink');
-  }
-  renderKit();
-
-  // ORGANIZADOR / FONDOS
-  let funds = JSON.parse(localStorage.getItem('kipa_funds') || '[]');
-  function renderFunds() {
-    localStorage.setItem('kipa_funds', JSON.stringify(funds));
-    const bal = funds.reduce((s, f) => s + (f.type === 'in' ? f.amount : -f.amount), 0);
-    document.getElementById('fundSummary').textContent = `Balance: $${bal.toLocaleString('es-CL')}`;
-    document.getElementById('fundList').innerHTML = funds.map((f, i) => `
-      <div class="list-item">
-        <span>${f.desc}</span>
-        <div class="row">
-          <strong style="color:${f.type==='in'?'var(--ok)':'var(--danger)'}">${f.type==='in'?'+':'-'}$${f.amount.toLocaleString('es-CL')}</strong>
-          <button class="btn-outline" onclick="funds.splice(${i},1);renderFunds()">✕</button>
-        </div>
-      </div>`).join('');
-  }
-  function addFund() {
-    const desc = document.getElementById('fundDesc').value.trim();
-    const amount = Number(document.getElementById('fundAmount').value);
-    const type = document.getElementById('fundType').value;
-    if (!desc || !amount) return;
-    funds.push({ desc, amount, type });
-    document.getElementById('fundDesc').value = '';
-    document.getElementById('fundAmount').value = '';
-    renderFunds();
-  }
-  renderFunds();
-
-  // FICHA DE SALUD
-  function loadHealth() {
-    const h = JSON.parse(localStorage.getItem('kipa_health') || '{}');
-    ['Name','Blood','Allergies','Meds','Contact'].forEach(k => {
-      if (h[k]) document.getElementById('h' + k).value = h[k];
+    // Prompt nativo de instalación Android/Desktop
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
     });
-  }
-  function saveHealth() {
-    const h = {};
-    ['Name','Blood','Allergies','Meds','Contact'].forEach(k => h[k] = document.getElementById('h' + k).value);
-    localStorage.setItem('kipa_health', JSON.stringify(h));
-    document.getElementById('healthSaved').textContent = 'Ficha guardada localmente en este dispositivo.';
-  }
-  loadHealth();
-</script>
+    function openInstallModal() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.finally(() => { deferredPrompt = null; });
+      } else {
+        document.getElementById('installModal').classList.add('active');
+      }
+    }
+
+    // Tema claro/oscuro
+    function applyTheme(t) {
+      document.documentElement.className = t;
+      localStorage.setItem('kipa_theme', t);
+    }
+    applyTheme(localStorage.getItem('kipa_theme') || 'light');
+    function toggleTheme() {
+      applyTheme(document.documentElement.className === 'dark' ? 'light' : 'dark');
+    }
+
+    // Helpers de almacenamiento local
+    const getDB = (k, def) => {
+      try { return JSON.parse(localStorage.getItem('kipa_' + k)) ?? def; } catch { return def; }
+    };
+    const setDB = (k, v) => localStorage.setItem('kipa_' + k, JSON.stringify(v));
+
+    // Catálogo de categorías y módulos
+    const CATEGORIES = [
+      { id: 'all', name: 'Todas' },
+      { id: 'seguridad', name: 'Seguridad y Emergencias' },
+      { id: 'salud', name: 'Salud y Bienestar' },
+      { id: 'tramites', name: 'Trámites y Organización' },
+      { id: 'utilidades', name: 'Utilidades Rápidas' }
+    ];
+
+    const TOOLS = [
+      { id: 'estafas', cat: 'seguridad', icon: '🛡️', title: 'Escudo Anti-Estafas', desc: 'Analiza mensajes de WhatsApp, SMS o correo y detecta señales de peligro.' },
+      { id: 'emergencia', cat: 'seguridad', icon: '🎒', title: 'Kit de Emergencia Offline', desc: 'Checklist de mochila, pantalla linterna y modo SOS parpadeante.' },
+      { id: 'telefonos', cat: 'seguridad', icon: '📞', title: 'Teléfonos Clave (1 toque)', desc: 'Llamada directa a urgencias: SAMU, Bomberos, Carabineros y líneas de apoyo.' },
+      { id: 'planfam', cat: 'seguridad', icon: '🏠', title: 'Plan Familiar', desc: 'Punto de encuentro y contacto fuera de la ciudad en caso de sismo o corte.' },
+
+      { id: 'salud', cat: 'salud', icon: '❤️', title: 'Ficha de Salud', desc: 'Alergias, medicamentos, grupo sanguíneo y contacto de emergencia local.' },
+      { id: 'meds', cat: 'salud', icon: '💊', title: 'Recordatorio de Medicamentos', desc: 'Registra tus remedios y horarios y marca los que ya tomaste hoy.' },
+      { id: 'signos', cat: 'salud', icon: '🩺', title: 'Registro de Presión y Síntomas', desc: 'Historial guardado en tu equipo para llevar a tu próxima consulta médica.' },
+
+      { id: 'burocracia', cat: 'tramites', icon: '📄', title: 'Traductor de Burocracia', desc: 'Pega una carta o contrato y detecta fechas límite, montos y pasos clave.' },
+      { id: 'comunitario', cat: 'tramites', icon: '🤝', title: 'Organizador Comunitario', desc: 'Actas de reunión rápidas y control simple de ingresos y gastos.' },
+      { id: 'checktramites', cat: 'tramites', icon: '✅', title: 'Checklist de Trámites', desc: 'Requisitos listos para cédula, licencia de conducir y beneficios.' },
+      { id: 'directorio', cat: 'tramites', icon: '📒', title: 'Agenda de Contactos Útiles', desc: 'Guarda teléfonos de vecinos, CESFAM, municipio o servicios.' },
+
+      { id: 'notas', cat: 'utilidades', icon: '📝', title: 'Notas Rápidas Privadas', desc: 'Bloc de notas offline con guardado automático solo en tu dispositivo.' },
+      { id: 'presupuesto', cat: 'utilidades', icon: '💰', title: 'Calculadora de Presupuesto', desc: 'Calcula tu saldo mensual disponible con tus ingresos y gastos.' }
+    ];
+
+    let currentCat = 'all';
+    let currentTool = null;
+
+    function goHome() {
+      currentTool = null;
+      render();
+    }
+
+    function setCat(c) {
+      currentCat = c;
+      render();
+    }
+
+    function openTool(id) {
+      currentTool = id;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (!currentTool) {
+        const tabsHtml = CATEGORIES.map(c =>
+          `<button class="tab ${currentCat === c.id ? 'active' : ''}" onclick="setCat('${c.id}')">${c.name}</button>`
+        ).join('');
+
+        let contentHtml = '';
+        if (currentCat === 'all') {
+          CATEGORIES.filter(c => c.id !== 'all').forEach(cat => {
+            const list = TOOLS.filter(t => t.cat === cat.id);
+            contentHtml += `<div class="cat-title">${cat.name}</div><div class="grid">` +
+              list.map(t => cardHtml(t)).join('') + `</div>`;
+          });
+        } else {
+          const list = TOOLS.filter(t => t.cat === currentCat);
+          contentHtml = `<div class="grid">` + list.map(t => cardHtml(t)).join('') + `</div>`;
+        }
+
+        app.innerHTML = `
+          <div class="hero">
+            <h2>Tu kit ciudadano gratuito y privado</h2>
+            <p>100% local en tu dispositivo. Sin cuentas, sin anuncios y funciona sin internet.</p>
+          </div>
+          <div class="tabs">${tabsHtml}</div>
+          ${contentHtml}
+        `;
+        return;
+      }
+
+      const tool = TOOLS.find(t => t.id === currentTool);
+      const backBtn = `<button class="btn btn-sm" onclick="goHome()">← Volver</button>`;
+      app.innerHTML = `<div class="panel">
+        <div class="panel-hdr">
+          <h2><span>${tool.icon}</span> ${tool.title}</h2>
+          ${backBtn}
+        </div>
+        <div id="toolBody"></div>
+      </div>`;
+      renderToolBody(currentTool);
+    }
+
+    function cardHtml(t) {
+      return `<div class="card" onclick="openTool('${t.id}')">
+        <span class="icon">${t.icon}</span>
+        <h3>${t.title}</h3>
+        <p>${t.desc}</p>
+      </div>`;
+    }
+
+    function renderToolBody(id) {
+      const body = document.getElementById('toolBody');
+
+      if (id === 'estafas') {
+        body.innerHTML = `
+          <p class="muted">Pega el texto de un mensaje, correo o WhatsApp sospechoso:</p>
+          <textarea id="scamInput" placeholder="Ej: Su cuenta ha sido bloqueada, ingrese urgentemente a bit.ly/..."></textarea>
+          <button class="btn btn-primary mt" onclick="analyzeScam()">Analizar mensaje</button>
+          <div id="scamRes"></div>`;
+      }
+
+      if (id === 'emergencia') {
+        const items = getDB('mochila', [
+          { t: 'Agua potable (2 litros por persona)', ok: false },
+          { t: 'Alimentos no perecibles', ok: false },
+          { t: 'Linterna y pilas de repuesto', ok: false },
+          { t: 'Botiquín y medicamentos personales', ok: false },
+          { t: 'Copia de cédula de identidad / dinero en efectivo', ok: false },
+          { t: 'Cargador portátil (powerbank) cargado', ok: false }
+        ]);
+        body.innerHTML = `
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn btn-primary" onclick="openSOS(false)">🔦 Pantalla Linterna</button>
+            <button class="btn btn-danger" onclick="openSOS(true)">🚨 Modo SOS Parpadeante</button>
+          </div>
+          <h4>Checklist Mochila de Emergencia</h4>
+          ${items.map((it, i) => `
+            <div class="check-row">
+              <input type="checkbox" ${it.ok ? 'checked' : ''} onchange="toggleMochila(${i})" />
+              <span style="${it.ok ? 'text-decoration:line-through;color:var(--muted);' : ''}">${it.t}</span>
+            </div>`).join('')}`;
+      }
+
+      if (id === 'telefonos') {
+        const nums = [
+          ['SAMU (Ambulancia)', '131'],
+          ['Bomberos', '132'],
+          ['Carabineros', '133'],
+          ['PDI (Emergencias)', '134'],
+          ['Fono Familia Carabineros', '149'],
+          ['Orientación Violencia de Género', '1455'],
+          ['Salud Responde (24/7)', '6003607777'],
+          ['Línea Prevención del Suicidio', '*4141']
+        ];
+        body.innerHTML = `<p class="muted">Toca cualquier número para llamar directamente desde tu teléfono (Chile):</p>` +
+          nums.map(([n, t]) => `<a class="phone-btn" href="tel:${t}"><span>${n}</span><span class="num">${t}</span></a>`).join('');
+      }
+
+      if (id === 'planfam') {
+        const d = getDB('planfam', { encuentro: '', contacto: '', rol: '' });
+        body.innerHTML = `
+          <label>Punto de encuentro familiar (cercano)</label>
+          <input id="pfEnc" value="${d.encuentro}" placeholder="Ej: Plaza principal, esquina norte" />
+          <label>Contacto fuera de la ciudad (nombre y teléfono)</label>
+          <input id="pfCon" value="${d.contacto}" placeholder="Ej: Tía Carmen +56 9 ..." />
+          <label>Roles y notas importantes (cortar gas/agua, llaves, mascotas)</label>
+          <textarea id="pfRol" placeholder="Escribe quién recoge a quién y dónde están las llaves...">${d.rol}</textarea>
+          <button class="btn btn-primary mt" onclick="savePlanFam()">Guardar plan en este equipo</button>
+          <div id="pfMsg"></div>`;
+      }
+
+      if (id === 'salud') {
+        const d = getDB('salud', { nombre: '', sangre: '', alergias: '', meds: '', contacto: '' });
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Nombre completo</label><input id="sNom" value="${d.nombre}" /></div>
+            <div><label>Grupo sanguíneo</label><input id="sSan" value="${d.sangre}" placeholder="Ej: O+" /></div>
+          </div>
+          <label>Alergias</label><input id="sAle" value="${d.alergias}" placeholder="Ej: Penicilina, frutos secos" />
+          <label>Medicamentos o condiciones actuales</label><textarea id="sMed">${d.meds}</textarea>
+          <label>Contacto de emergencia (Nombre y teléfono)</label><input id="sCon" value="${d.contacto}" />
+          <button class="btn btn-primary mt" onclick="saveSalud()">Guardar Ficha</button>
+          <div id="sMsg"></div>`;
+      }
+
+      if (id === 'meds') {
+        const list = getDB('meds_list', []);
+        const today = new Date().toISOString().slice(0, 10);
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Medicamento y dosis</label><input id="mNom" placeholder="Ej: Losartán 50mg" /></div>
+            <div><label>Horario</label><input id="mHor" type="time" value="08:00" /></div>
+          </div>
+          <button class="btn btn-primary mt" onclick="addMed()">Agregar recordatorio</button>
+          <div class="mt">
+            ${list.length ? list.map((m, i) => `
+              <div class="list-item">
+                <div>
+                  <strong>${m.nom}</strong> <span class="muted">• ${m.hor}</span><br/>
+                  <span class="muted">${m.taken === today ? '✅ Tomado hoy' : '⏳ Pendiente hoy'}</span>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-sm btn-primary" onclick="markMed(${i})">${m.taken === today ? 'Desmarcar' : 'Tomado'}</button>
+                  <button class="btn btn-sm" onclick="delMed(${i})">✕</button>
+                </div>
+              </div>`).join('') : '<p class="muted">Aún no hay medicamentos registrados.</p>'}
+          </div>`;
+      }
+
+      if (id === 'signos') {
+        const list = getDB('signos', []);
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Presión arterial (ej: 120/80)</label><input id="sgPre" placeholder="120/80" /></div>
+            <div><label>Pulso (lpm) o nota</label><input id="sgNot" placeholder="Ej: 72 lpm, dolor de cabeza" /></div>
+          </div>
+          <button class="btn btn-primary mt" onclick="addSigno()">Registrar medición</button>
+          <div class="mt">
+            ${list.length ? list.map((s, i) => `
+              <div class="list-item">
+                <div><strong>${s.pre || 'Síntoma'}</strong> — ${s.not}<br/><span class="muted">${s.fecha}</span></div>
+                <button class="btn btn-sm" onclick="delSigno(${i})">✕</button>
+              </div>`).join('') : '<p class="muted">Sin registros todavía.</p>'}
+          </div>`;
+      }
+
+      if (id === 'burocracia') {
+        body.innerHTML = `
+          <p class="muted">Pega una carta, correo o notificación para extraer fechas, montos y pasos:</p>
+          <textarea id="burIn" placeholder="Pega aquí el texto formal..."></textarea>
+          <button class="btn btn-primary mt" onclick="analyzeBur()">Traducir en fácil</button>
+          <div id="burRes"></div>`;
+      }
+
+      if (id === 'comunitario') {
+        const movs = getDB('com_movs', []);
+        const saldo = movs.reduce((a, b) => a + (b.tipo === 'ing' ? Number(b.monto) : -Number(b.monto)), 0);
+        body.innerHTML = `
+          <h4>Acta rápida de reunión</h4>
+          <textarea id="comActa" placeholder="Acuerdos, asistentes y próximos pasos...">${localStorage.getItem('kipa_com_acta') || ''}</textarea>
+          <button class="btn btn-primary mt" onclick="saveActa()">Guardar acta</button>
+          <hr style="margin:18px 0; border:none; border-top:1px solid var(--border);" />
+          <h4>Caja chica (Saldo: $${saldo.toLocaleString('es-CL')})</h4>
+          <div class="row">
+            <div><label>Concepto</label><input id="cmCon" placeholder="Ej: Compra materiales" /></div>
+            <div><label>Monto ($)</label><input id="cmMon" type="number" placeholder="5000" /></div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <button class="btn btn-primary" onclick="addMov('ing')">+ Ingreso</button>
+            <button class="btn btn-danger" onclick="addMov('egr')">- Gasto</button>
+          </div>
+          <div class="mt">
+            ${movs.map((m, i) => `
+              <div class="list-item">
+                <span>${m.tipo === 'ing' ? '🟢' : '🔴'} <strong>${m.con}</strong> ($${Number(m.monto).toLocaleString('es-CL')})</span>
+                <button class="btn btn-sm" onclick="delMov(${i})">✕</button>
+              </div>`).join('')}
+          </div>`;
+      }
+
+      if (id === 'checktramites') {
+        const trams = getDB('tramites_chk', [
+          { cat: 'Renovar Cédula', t: 'Agendar hora en Registro Civil', ok: false },
+          { cat: 'Renovar Cédula', t: 'Llevar cédula anterior (o comprobante)', ok: false },
+          { cat: 'Licencia Clase B', t: 'Certificado de estudios / residencia', ok: false },
+          { cat: 'Licencia Clase B', t: 'Hora en Dirección de Tránsito municipal', ok: false },
+          { cat: 'Licencia Clase B', t: 'Preparar examen teórico y práctico', ok: false }
+        ]);
+        body.innerHTML = trams.map((it, i) => `
+          <div class="check-row">
+            <input type="checkbox" ${it.ok ? 'checked' : ''} onchange="toggleTram(${i})" />
+            <span><span class="badge">${it.cat}</span> ${it.t}</span>
+          </div>`).join('');
+      }
+
+      if (id === 'directorio') {
+        const list = getDB('dir', []);
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Nombre / Lugar</label><input id="dNom" placeholder="Ej: CESFAM / Vecino Juan" /></div>
+            <div><label>Teléfono</label><input id="dTel" placeholder="+56 9 ..." /></div>
+          </div>
+          <button class="btn btn-primary mt" onclick="addDir()">Guardar contacto</button>
+          <div class="mt">
+            ${list.length ? list.map((d, i) => `
+              <div class="list-item">
+                <a href="tel:${d.tel}" style="color:var(--text);text-decoration:none;"><strong>${d.nom}</strong><br/><span class="muted">${d.tel}</span></a>
+                <button class="btn btn-sm" onclick="delDir(${i})">✕</button>
+              </div>`).join('') : '<p class="muted">Sin contactos guardados.</p>'}
+          </div>`;
+      }
+
+      if (id === 'notas') {
+        body.innerHTML = `
+          <p class="muted">Todo se guarda automáticamente solo en este dispositivo:</p>
+          <textarea id="noteArea" style="min-height:220px;" placeholder="Escribe tus notas aquí..." oninput="localStorage.setItem('kipa_notas', this.value)">${localStorage.getItem('kipa_notas') || ''}</textarea>`;
+      }
+
+      if (id === 'presupuesto') {
+        const p = getDB('pres', { ing: 0, fij: 0, var: 0 });
+        const disp = Number(p.ing) - Number(p.fij) - Number(p.var);
+        body.innerHTML = `
+          <label>Ingresos mensuales ($)</label><input id="pIng" type="number" value="${p.ing}" />
+          <div class="row">
+            <div><label>Gastos fijos (arriendo, cuentas)</label><input id="pFij" type="number" value="${p.fij}" /></div>
+            <div><label>Gastos variables (comida, transporte)</label><input id="pVar" type="number" value="${p.var}" /></div>
+          </div>
+          <button class="btn btn-primary mt" onclick="calcPres()">Calcular disponible</button>
+          <div class="alert ${disp >= 0 ? 'alert-ok' : 'alert-danger'}">
+            <strong>Saldo disponible:</strong> $${disp.toLocaleString('es-CL')}
+          </div>`;
+      }
+    }
+
+    // Funciones de cada módulo
+    function analyzeScam() {
+      const txt = (document.getElementById('scamInput').value || '').toLowerCase();
+      if (!txt.trim()) return;
+      const flags = [];
+      if (/urgente|bloquead|suspendid|último aviso|24 horas/.test(txt)) flags.push('Lenguaje de urgencia o amenaza.');
+      if (/bit\.ly|tinyurl|http|enlace|link|click|pinche/.test(txt)) flags.push('Contiene enlaces sospechosos o acortados.');
+      if (/clave|contraseña|pin|tarjeta|banco|rut|transfer|premio|ganaste/.test(txt)) flags.push('Solicita datos bancarios, claves o promete premios.');
+      const res = document.getElementById('scamRes');
+      if (flags.length >= 2) {
+        res.innerHTML = `<div class="alert alert-danger"><strong>Riesgo alto de estafa</strong><ul>${flags.map(f => `<li>${f}</li>`).join('')}</ul><p class="mt">No hagas clic ni entregues claves.</p></div>`;
+      } else if (flags.length === 1) {
+        res.innerHTML = `<div class="alert alert-warn"><strong>Precaución</strong><p>${flags[0]} Verifica por el canal oficial.</p></div>`;
+      } else {
+        res.innerHTML = `<div class="alert alert-ok"><strong>Sin alertas evidentes</strong><p>Igual recuerda nunca compartir contraseñas ni códigos por mensaje.</p></div>`;
+      }
+    }
+
+    function toggleMochila(i) {
+      const items = getDB('mochila', []);
+      if (!items.length) return;
+      items[i].ok = !items[i].ok;
+      setDB('mochila', items);
+      renderToolBody('emergencia');
+    }
+
+    function openSOS(blink) {
+      const ov = document.getElementById('sosOverlay');
+      ov.classList.add('active');
+      if (blink) {
+        ov.classList.add('sos-blink');
+        document.getElementById('sosText').textContent = 'SOS';
+      } else {
+        ov.classList.remove('sos-blink');
+        document.getElementById('sosText').textContent = 'LINTERNA';
+      }
+    }
+    function closeSOS() {
+      document.getElementById('sosOverlay').classList.remove('active', 'sos-blink');
+    }
+
+    function savePlanFam() {
+      setDB('planfam', {
+        encuentro: document.getElementById('pfEnc').value,
+        contacto: document.getElementById('pfCon').value,
+        rol: document.getElementById('pfRol').value
+      });
+      document.getElementById('pfMsg').innerHTML = `<div class="alert alert-ok">Plan familiar guardado localmente.</div>`;
+    }
+
+    function saveSalud() {
+      setDB('salud', {
+        nombre: document.getElementById('sNom').value,
+        sangre: document.getElementById('sSan').value,
+        alergias: document.getElementById('sAle').value,
+        meds: document.getElementById('sMed').value,
+        contacto: document.getElementById('sCon').value
+      });
+      document.getElementById('sMsg').innerHTML = `<div class="alert alert-ok">Ficha de salud guardada solo en este equipo.</div>`;
+    }
+
+    function addMed() {
+      const nom = document.getElementById('mNom').value.trim();
+      const hor = document.getElementById('mHor').value;
+      if (!nom) return;
+      const list = getDB('meds_list', []);
+      list.push({ nom, hor, taken: '' });
+      setDB('meds_list', list);
+      renderToolBody('meds');
+    }
+    function markMed(i) {
+      const today = new Date().toISOString().slice(0, 10);
+      const list = getDB('meds_list', []);
+      list[i].taken = list[i].taken === today ? '' : today;
+      setDB('meds_list', list);
+      renderToolBody('meds');
+    }
+    function delMed(i) {
+      const list = getDB('meds_list', []);
+      list.splice(i, 1);
+      setDB('meds_list', list);
+      renderToolBody('meds');
+    }
+
+    function addSigno() {
+      const pre = document.getElementById('sgPre').value.trim();
+      const not = document.getElementById('sgNot').value.trim();
+      if (!pre && !not) return;
+      const list = getDB('signos', []);
+      list.unshift({ pre, not, fecha: new Date().toLocaleString('es-CL') });
+      setDB('signos', list);
+      renderToolBody('signos');
+    }
+    function delSigno(i) {
+      const list = getDB('signos', []);
+      list.splice(i, 1);
+      setDB('signos', list);
+      renderToolBody('signos');
+    }
+
+    function analyzeBur() {
+      const t = document.getElementById('burIn').value || '';
+      if (!t.trim()) return;
+      const fechas = t.match(/\b\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}\b/g) || [];
+      const montos = t.match(/\$[\s]?[\d\.,]+/g) || [];
+      const plazos = t.match(/\b\d+\s*(días?|dias?|horas?|meses?)\b/gi) || [];
+      document.getElementById('burRes').innerHTML = `
+        <div class="alert alert-ok">
+          <strong>Resumen detectado:</strong><br/>
+          • <strong>Fechas:</strong> ${fechas.length ? fechas.join(', ') : 'No detectadas'}<br/>
+          • <strong>Montos:</strong> ${montos.length ? montos.join(', ') : 'No detectados'}<br/>
+          • <strong>Plazos:</strong> ${plazos.length ? plazos.join(', ') : 'No detectados'}
+        </div>`;
+    }
+
+    function saveActa() {
+      localStorage.setItem('kipa_com_acta', document.getElementById('comActa').value);
+      alert('Acta guardada en este dispositivo.');
+    }
+    function addMov(tipo) {
+      const con = document.getElementById('cmCon').value.trim();
+      const monto = Number(document.getElementById('cmMon').value);
+      if (!con || !monto) return;
+      const movs = getDB('com_movs', []);
+      movs.unshift({ tipo, con, monto });
+      setDB('com_movs', movs);
+      renderToolBody('comunitario');
+    }
+    function delMov(i) {
+      const movs = getDB('com_movs', []);
+      movs.splice(i, 1);
+      setDB('com_movs', movs);
+      renderToolBody('comunitario');
+    }
+
+    function toggleTram(i) {
+      const trams = getDB('tramites_chk', []);
+      if (!trams.length) return;
+      trams[i].ok = !trams[i].ok;
+      setDB('tramites_chk', trams);
+      renderToolBody('checktramites');
+    }
+
+    function addDir() {
+      const nom = document.getElementById('dNom').value.trim();
+      const tel = document.getElementById('dTel').value.trim();
+      if (!nom || !tel) return;
+      const list = getDB('dir', []);
+      list.push({ nom, tel });
+      setDB('dir', list);
+      renderToolBody('directorio');
+    }
+    function delDir(i) {
+      const list = getDB('dir', []);
+      list.splice(i, 1);
+      setDB('dir', list);
+      renderToolBody('directorio');
+    }
+
+    function calcPres() {
+      setDB('pres', {
+        ing: Number(document.getElementById('pIng').value) || 0,
+        fij: Number(document.getElementById('pFij').value) || 0,
+        var: Number(document.getElementById('pVar').value) || 0
+      });
+      renderToolBody('presupuesto');
+    }
+
+    render();
+  </script>
 </body>
 </html>
