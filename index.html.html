@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kipa — Todo lo esencial, en tu dispositivo</title>
+  <meta name="description" content="Kipa: Todo lo esencial, en tu dispositivo. App gratuita, privada y offline con escudo anti-estafas, traductor de trámites, emergencia, actas y salud.">
+  <meta name="theme-color" content="#0F766E">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --accent: #f59e0b;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn-bg: #fffbeb;
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
+    }
+    html.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --danger-bg: #450a0a;
+      --warn-bg: #451a03;
+      --ok-bg: #052e16;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+    header {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.5px; }
+    .brand span { font-size: 0.75rem; color: var(--muted); display: block; }
+    .btn {
+      background: var(--primary); color: #fff; border: none; padding: 10px 16px;
+      border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 0.85rem;
+    }
+    .btn-danger { background: var(--danger); }
+    main { max-width: 900px; margin: 0 auto; padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; transition: transform 0.15s;
+    }
+    .module-card { cursor: pointer; }
+    .module-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .module-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .module-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .module-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+    .hidden { display: none !important; }
+    textarea, input, select {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; font-size: 0.95rem; margin: 8px 0 12px;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .alert { padding: 14px; border-radius: 12px; margin-top: 12px; border: 1px solid var(--border); }
+    .alert-danger { background: var(--danger-bg); border-color: var(--danger); }
+    .alert-warn { background: var(--warn-bg); border-color: var(--accent); }
+    .alert-ok { background: var(--ok-bg); border-color: var(--ok); }
+    .list-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .list-item:last-child { border-bottom: none; }
+    .sos-overlay {
+      position: fixed; inset: 0; background: #fff; color: #000; z-index: 100;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; text-align: center;
+    }
+    .sos-blink { animation: blink 0.6s infinite; }
+    @keyframes blink { 0%, 100% { background: #fff; } 50% { background: #dc2626; color: #fff; } }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card { border: 2px solid #000; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand" onclick="showView('home')">
+    <svg width="38" height="38" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <rect width="512" height="512" rx="112" fill="#0F766E"/>
+      <path d="M168 128v256M344 128L200 256l144 128" stroke="#FFFFFF" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="168" cy="256" r="34" fill="#F59E0B"/>
+    </svg>
+    <div>
+      <h1>Kipa</h1>
+      <span>Todo lo esencial, en tu dispositivo</span>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn-outline no-print" onclick="toggleDark()">Tema</button>
+    <button class="btn-outline no-print" id="btnHome" onclick="showView('home')" style="display:none">Inicio</button>
+  </div>
+</header>
+
+<main>
+  <!-- INICIO -->
+  <section id="view-home">
+    <div class="card">
+      <h2>Tu kit ciudadano gratuito y privado</h2>
+      <p style="color:var(--muted); margin-top:6px; font-size:0.9rem">
+        100% local en tu dispositivo. Sin cuentas, sin anuncios y funciona sin internet.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card module-card" onclick="showView('scam')">
+        <div class="module-icon">🛡️</div>
+        <h3>Escudo Anti-Estafas</h3>
+        <p>Analiza mensajes sospechosos de WhatsApp, SMS o correo y detecta señales de peligro.</p>
+      </div>
+      <div class="card module-card" onclick="showView('buro')">
+        <div class="module-icon">📄</div>
+        <h3>Traductor de Burocracia</h3>
+        <p>Pega una carta o contrato y detecta fechas límite, montos y pasos a seguir en fácil.</p>
+      </div>
+      <div class="card module-card" onclick="showView('kit')">
+        <div class="module-icon">🎒</div>
+        <h3>Kit de Emergencia Offline</h3>
+        <p>Checklist de mochila, contactos clave y pantalla linterna / SOS.</p>
+      </div>
+      <div class="card module-card" onclick="showView('org')">
+        <div class="module-icon">🤝</div>
+        <h3>Organizador Comunitario</h3>
+        <p>Ordena actas de reunión y lleva el control de ingresos y gastos.</p>
+      </div>
+      <div class="card module-card" onclick="showView('health')">
+        <div class="module-icon">❤️</div>
+        <h3>Ficha de Salud</h3>
+        <p>Alergias, medicamentos y contactos de emergencia guardados solo en tu equipo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. ESCUDO ANTI-ESTAFAS -->
+  <section id="view-scam" class="hidden">
+    <div class="card">
+      <h2>🛡️ Escudo Anti-Estafas</h2>
+      <p style="color:var(--muted); font-size:0.9rem">Pega el mensaje, correo o enlace sospechoso:</p>
+      <textarea id="scamInput" placeholder="Ej: Su cuenta bancaria será bloqueada en 24 horas, ingrese aquí..."></textarea>
+      <div class="row">
+        <button class="btn" onclick="analyzeScam()">Analizar mensaje</button>
+        <button class="btn-outline" onclick="document.getElementById('scamInput').value=''; document.getElementById('scamResult').innerHTML='';">Limpiar</button>
+      </div>
+      <div id="scamResult"></div>
+    </div>
+  </section>
+
+  <!-- 2. TRADUCTOR DE BUROCRACIA -->
+  <section id="view-buro" class="hidden">
+    <div class="card">
+      <h2>📄 Traductor de Burocracia ("En Fácil")</h2>
+      <p style="color:var(--muted); font-size:0.9rem">Pega el texto de una carta, aviso, contrato o receta:</p>
+      <textarea id="buroInput" placeholder="Pega aquí el documento completo..."></textarea>
+      <button class="btn" onclick="analyzeBuro()">Resumir en fácil</button>
+      <div id="buroResult"></div>
+    </div>
+  </section>
+
+  <!-- 3. KIT DE EMERGENCIA -->
+  <section id="view-kit" class="hidden">
+    <div class="card">
+      <h2>🎒 Kit de Emergencia Offline</h2>
+      <div class="row" style="margin:12px 0">
+        <button class="btn" onclick="openSOS(false)">Linterna Pantalla</button>
+        <button class="btn btn-danger" onclick="openSOS(true)">Señal SOS Parpadeante</button>
+      </div>
+      <h3 style="margin-top:16px">Checklist de mochila</h3>
+      <div class="row">
+        <input id="kitNewItem" placeholder="Agregar ítem (ej: Agua 2L, Pilas...)" style="flex:1">
+        <button class="btn" onclick="addKitItem()">Agregar</button>
+      </div>
+      <div id="kitList"></div>
+    </div>
+  </section>
+
+  <!-- 4. ORGANIZADOR COMUNITARIO -->
+  <section id="view-org" class="hidden">
+    <div class="card">
+      <h2>🤝 Organizador Comunitario</h2>
+      <h3>Control de Fondos (Ingresos / Gastos)</h3>
+      <div class="row">
+        <input id="fundDesc" placeholder="Concepto (ej: Cuota vecinos)" style="flex:2">
+        <input id="fundAmount" type="number" placeholder="Monto" style="flex:1">
+        <select id="fundType" style="flex:1">
+          <option value="in">Ingreso (+)</option>
+          <option value="out">Gasto (-)</option>
+        </select>
+        <button class="btn" onclick="addFund()">Guardar</button>
+      </div>
+      <div id="fundSummary" class="alert alert-ok" style="font-weight:700">Balance: $0</div>
+      <div id="fundList" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- 5. FICHA DE SALUD -->
+  <section id="view-health" class="hidden">
+    <div class="card">
+      <h2>❤️ Ficha de Salud y Cuidados</h2>
+      <p style="color:var(--muted); font-size:0.85rem; margin-bottom:10px">
+        Se guarda automáticamente solo en este dispositivo.
+      </p>
+      <label>Nombre completo</label>
+      <input id="hName" placeholder="Nombre y apellido">
+      <label>Grupo sanguíneo</label>
+      <input id="hBlood" placeholder="Ej: O+, A-, No sabe">
+      <label>Alergias</label>
+      <textarea id="hAllergies" style="min-height:70px" placeholder="Medicamentos, alimentos, etc."></textarea>
+      <label>Medicamentos y horarios</label>
+      <textarea id="hMeds" style="min-height:70px" placeholder="Nombre, dosis y horario"></textarea>
+      <label>Contacto de emergencia (Nombre y teléfono)</label>
+      <input id="hContact" placeholder="Ej: María Pérez - +56 9 ...">
+      <div class="row no-print">
+        <button class="btn" onclick="saveHealth()">Guardar ficha</button>
+        <button class="btn-outline" onclick="window.print()">Imprimir / Guardar PDF</button>
+      </div>
+      <div id="healthSaved" style="margin-top:10px; font-size:0.85rem; color:var(--ok)"></div>
+    </div>
+  </section>
+</main>
+
+<div id="sosOverlay" class="sos-overlay hidden" onclick="closeSOS()">
+  <h1 style="font-size:3rem">SOS</h1>
+  <p style="margin-top:12px">Toca en cualquier parte de la pantalla para cerrar</p>
+</div>
+
+<script>
+  function showView(name) {
+    document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+    document.getElementById('view-' + name).classList.remove('hidden');
+    document.getElementById('btnHome').style.display = name === 'home' ? 'none' : 'inline-block';
+  }
+  function toggleDark() {
+    document.documentElement.classList.toggle('dark');
+    localStorage.setItem('kipa_dark', document.documentElement.classList.contains('dark') ? '1' : '0');
+  }
+  if (localStorage.getItem('kipa_dark') === '1') document.documentElement.classList.add('dark');
+
+  // ESCUDO ANTI-ESTAFAS
+  function analyzeScam() {
+    const txt = document.getElementById('scamInput').value.toLowerCase();
+    if (!txt.trim()) return;
+    const flags = [];
+    if (/urgente|inmediato|24 horas|bloquead|suspendid/.test(txt)) flags.push('Usa presión o urgencia falsa para que actúes rápido.');
+    if (/http|www\.|bit\.ly|\.xyz|\.top|click aqu[ií]|ingrese aqu[ií]/.test(txt)) flags.push('Contiene un enlace o invitación a hacer clic en un sitio externo.');
+    if (/clave|contraseñ|pin|codigo|código|rut|tarjeta|transfer/.test(txt)) flags.push('Pide datos sensibles, claves o transferencias de dinero.');
+    if (/premio|ganaste|bono|herencia|regalo|sorteo/.test(txt)) flags.push('Promete premios o dinero inesperado.');
+    const box = document.getElementById('scamResult');
+    if (flags.length >= 2) {
+      box.innerHTML = `<div class="alert alert-danger"><strong>⚠️ Riesgo alto de estafa</strong><ul>${flags.map(f=>`<li>${f}</li>`).join('')}</ul><p style="margin-top:8px"><strong>Consejo:</strong> No hagas clic ni respondas. Verifica por canales oficiales.</p></div>`;
+    } else if (flags.length === 1) {
+      box.innerHTML = `<div class="alert alert-warn"><strong>⚡ Precaución</strong><p>${flags[0]}</p></div>`;
+    } else {
+      box.innerHTML = `<div class="alert alert-ok"><strong>✅ No se detectaron señales obvias</strong><p>Igual recuerda nunca compartir claves ni códigos por mensaje.</p></div>`;
+    }
+  }
+
+  // TRADUCTOR DE BUROCRACIA
+  function analyzeBuro() {
+    const txt = document.getElementById('buroInput').value;
+    if (!txt.trim()) return;
+    const dates = txt.match(/\b\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}\b/g) || [];
+    const money = txt.match(/\$\s?[\d\.,]+/g) || [];
+    const steps = [];
+    if (/pagar|cancelar|transfer|cuota/.test(txt.toLowerCase())) steps.push('Revisar si corresponde un pago o regularización.');
+    if (/firmar|presentar|adjuntar|documento|certificado/.test(txt.toLowerCase())) steps.push('Reunir y presentar la documentación o firma solicitada.');
+    if (/plazo|vencimiento|antes del|fecha límite/.test(txt.toLowerCase())) steps.push('Anotar la fecha límite para evitar multas o atrasos.');
+    if (steps.length === 0) steps.push('Leer con calma y confirmar quién envía el documento.');
+    document.getElementById('buroResult').innerHTML = `
+      <div class="alert alert-ok">
+        <strong>Resumen rápido:</strong>
+        <p style="margin-top:6px"><strong>Fechas detectadas:</strong> ${dates.length ? [...new Set(dates)].join(', ') : 'Ninguna clara'}</p>
+        <p><strong>Montos detectados:</strong> ${money.length ? [...new Set(money)].join(', ') : 'Ninguno claro'}</p>
+        <p style="margin-top:6px"><strong>Qué hacer:</strong></p>
+        <ul style="margin-left:18px">${steps.map(s=>`<li>${s}</li>`).join('')}</ul>
+      </div>`;
+  }
+
+  // KIT DE EMERGENCIA
+  let kitItems = JSON.parse(localStorage.getItem('kipa_kit') || '[{"t":"Agua potable (2L por persona)","d":false},{"t":"Linterna y pilas","d":false},{"t":"Botiquín básico","d":false},{"t":"Copia de documentos","d":false}]');
+  function renderKit() {
+    localStorage.setItem('kipa_kit', JSON.stringify(kitItems));
+    document.getElementById('kitList').innerHTML = kitItems.map((it, i) => `
+      <div class="list-item">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;${it.d?'text-decoration:line-through;color:var(--muted)':''}">
+          <input type="checkbox" style="width:auto;margin:0" ${it.d?'checked':''} onchange="kitItems[${i}].d=this.checked;renderKit()">
+          ${it.t}
+        </label>
+        <button class="btn-outline" onclick="kitItems.splice(${i},1);renderKit()">✕</button>
+      </div>`).join('');
+  }
+  function addKitItem() {
+    const v = document.getElementById('kitNewItem').value.trim();
+    if (!v) return;
+    kitItems.push({ t: v, d: false });
+    document.getElementById('kitNewItem').value = '';
+    renderKit();
+  }
+  function openSOS(blink) {
+    const ov = document.getElementById('sosOverlay');
+    ov.classList.remove('hidden');
+    ov.classList.toggle('sos-blink', blink);
+  }
+  function closeSOS() {
+    const ov = document.getElementById('sosOverlay');
+    ov.classList.add('hidden');
+    ov.classList.remove('sos-blink');
+  }
+  renderKit();
+
+  // ORGANIZADOR / FONDOS
+  let funds = JSON.parse(localStorage.getItem('kipa_funds') || '[]');
+  function renderFunds() {
+    localStorage.setItem('kipa_funds', JSON.stringify(funds));
+    const bal = funds.reduce((s, f) => s + (f.type === 'in' ? f.amount : -f.amount), 0);
+    document.getElementById('fundSummary').textContent = `Balance: $${bal.toLocaleString('es-CL')}`;
+    document.getElementById('fundList').innerHTML = funds.map((f, i) => `
+      <div class="list-item">
+        <span>${f.desc}</span>
+        <div class="row">
+          <strong style="color:${f.type==='in'?'var(--ok)':'var(--danger)'}">${f.type==='in'?'+':'-'}$${f.amount.toLocaleString('es-CL')}</strong>
+          <button class="btn-outline" onclick="funds.splice(${i},1);renderFunds()">✕</button>
+        </div>
+      </div>`).join('');
+  }
+  function addFund() {
+    const desc = document.getElementById('fundDesc').value.trim();
+    const amount = Number(document.getElementById('fundAmount').value);
+    const type = document.getElementById('fundType').value;
+    if (!desc || !amount) return;
+    funds.push({ desc, amount, type });
+    document.getElementById('fundDesc').value = '';
+    document.getElementById('fundAmount').value = '';
+    renderFunds();
+  }
+  renderFunds();
+
+  // FICHA DE SALUD
+  function loadHealth() {
+    const h = JSON.parse(localStorage.getItem('kipa_health') || '{}');
+    ['Name','Blood','Allergies','Meds','Contact'].forEach(k => {
+      if (h[k]) document.getElementById('h' + k).value = h[k];
+    });
+  }
+  function saveHealth() {
+    const h = {};
+    ['Name','Blood','Allergies','Meds','Contact'].forEach(k => h[k] = document.getElementById('h' + k).value);
+    localStorage.setItem('kipa_health', JSON.stringify(h));
+    document.getElementById('healthSaved').textContent = 'Ficha guardada localmente en este dispositivo.';
+  }
+  loadHealth();
+</script>
+</body>
+</html>
